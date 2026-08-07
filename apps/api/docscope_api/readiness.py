@@ -1,0 +1,52 @@
+from collections.abc import Mapping
+
+import boto3
+from botocore.client import Config as BotoConfig
+from botocore.exceptions import BotoCoreError, ClientError
+from redis import Redis
+from sqlalchemy import create_engine, text
+from sqlalchemy.exc import SQLAlchemyError
+
+from docscope_api.config import Settings
+
+
+def check_database(database_url: str) -> bool:
+    try:
+        engine = create_engine(database_url, pool_pre_ping=True)
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+        engine.dispose()
+        return True
+    except SQLAlchemyError:
+        return False
+
+
+def check_redis(redis_url: str) -> bool:
+    try:
+        client = Redis.from_url(redis_url, socket_connect_timeout=2, socket_timeout=2)
+        return bool(client.ping())
+    except Exception:
+        return False
+
+
+def check_s3(settings: Settings) -> bool:
+    try:
+        client = boto3.client(
+            "s3",
+            endpoint_url=settings.s3_endpoint_url,
+            aws_access_key_id=settings.s3_access_key_id,
+            aws_secret_access_key=settings.s3_secret_access_key,
+            config=BotoConfig(signature_version="s3v4"),
+        )
+        client.head_bucket(Bucket=settings.s3_bucket)
+        return True
+    except (BotoCoreError, ClientError):
+        return False
+
+
+def check_readiness(settings: Settings) -> Mapping[str, bool]:
+    return {
+        "database": check_database(settings.database_url),
+        "redis": check_redis(settings.redis_url),
+        "object_storage": check_s3(settings),
+    }

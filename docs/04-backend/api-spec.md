@@ -1,0 +1,143 @@
+# API Specification
+
+## API Style
+
+DocScope exposes a JSON REST API for product workflows and a trace-ingestion API for external pipelines. REST is the implementation contract for MVP; GraphQL is intentionally deferred until dashboard query patterns prove that REST is insufficient.
+
+All production endpoints are versioned under `/api/v1`. Unversioned routes are reserved for health checks and static assets.
+
+## Authentication
+
+All endpoints require an authenticated user or scoped API key. Trace ingestion can use project-scoped API keys with limited permissions.
+
+Authorization is checked at organization and project scope for every request. API keys can never access user-management endpoints.
+
+## Pagination, Filtering, and Sorting
+
+List endpoints use cursor pagination:
+
+- Request: `?limit=50&cursor=opaque_cursor`.
+- Response: `items`, `nextCursor`, and `hasMore`.
+
+Filtering uses explicit query parameters for common filters and rejects unknown filters. Sorting uses `sort=created_at:desc` style values. Offset pagination is not allowed for large operational tables.
+
+## Core Endpoints
+
+### Projects
+
+- `GET /api/v1/projects`: list accessible projects.
+- `POST /api/v1/projects`: create project.
+- `GET /api/v1/projects/{projectId}`: project detail.
+- `PATCH /api/v1/projects/{projectId}`: update project.
+- `POST /api/v1/projects/{projectId}/archive`: archive project.
+- `GET /api/v1/projects/{projectId}/api-keys`: list API keys.
+- `POST /api/v1/projects/{projectId}/api-keys`: create scoped API key.
+- `POST /api/v1/api-keys/{apiKeyId}/revoke`: revoke API key.
+
+### Documents
+
+- `POST /api/v1/projects/{projectId}/documents/uploads`: create direct-upload target.
+- `POST /api/v1/projects/{projectId}/documents`: create document from uploaded artifact.
+- `GET /api/v1/projects/{projectId}/documents`: list documents.
+- `GET /api/v1/documents/{documentId}`: document detail.
+- `GET /api/v1/documents/{documentId}/pages`: list pages.
+- `GET /api/v1/documents/{documentId}/pages/{pageNumber}`: page metadata.
+- `GET /api/v1/artifacts/{artifactId}/download-url`: authorized short-lived download URL.
+
+### Traces and OCR Runs
+
+- `POST /api/v1/projects/{projectId}/traces`: ingest external run trace.
+- `GET /api/v1/projects/{projectId}/trace-schema`: canonical trace schema and examples.
+- `GET /api/v1/documents/{documentId}/runs`: list runs.
+- `GET /api/v1/runs/{runId}`: run detail.
+- `GET /api/v1/runs/{runId}/fields`: extracted fields.
+- `GET /api/v1/runs/{runId}/boxes`: bounding boxes.
+- `GET /api/v1/runs/{runId}/tables`: extracted tables.
+- `GET /api/v1/runs/{runId}/artifacts`: run artifacts.
+- `GET /api/v1/runs/{runId}/lineage`: artifact and processing lineage.
+
+### Versions and Extensions
+
+- `GET /api/v1/projects/{projectId}/pipeline-versions`: list pipeline versions.
+- `POST /api/v1/projects/{projectId}/pipeline-versions`: create immutable pipeline version.
+- `GET /api/v1/projects/{projectId}/prompt-versions`: list prompt versions.
+- `POST /api/v1/projects/{projectId}/prompt-versions`: create immutable prompt version.
+- `GET /api/v1/projects/{projectId}/schema-versions`: list extraction schema versions.
+- `POST /api/v1/projects/{projectId}/schema-versions`: create immutable schema version.
+- `GET /api/v1/projects/{projectId}/plugins`: list enabled plugin packages and versions.
+- `POST /api/v1/projects/{projectId}/plugins`: register trusted plugin version.
+
+### Validators
+
+- `GET /api/v1/projects/{projectId}/validators`: list validators.
+- `POST /api/v1/projects/{projectId}/validators`: create validator.
+- `PATCH /api/v1/validators/{validatorId}`: update validator.
+- `POST /api/v1/runs/{runId}/validation-runs`: run validators.
+- `GET /api/v1/runs/{runId}/validation-results`: list validation results.
+
+### Datasets and Ground Truth
+
+- `GET /api/v1/projects/{projectId}/datasets`: list datasets.
+- `POST /api/v1/projects/{projectId}/datasets`: create dataset.
+- `GET /api/v1/datasets/{datasetId}/versions`: list frozen dataset versions.
+- `POST /api/v1/datasets/{datasetId}/versions`: create and freeze dataset version.
+- `GET /api/v1/dataset-versions/{datasetVersionId}`: dataset version detail and coverage.
+- `GET /api/v1/dataset-versions/{datasetVersionId}/documents`: list version documents.
+- `GET /api/v1/dataset-versions/{datasetVersionId}/ground-truth-sets`: list ground-truth sets.
+- `POST /api/v1/dataset-versions/{datasetVersionId}/ground-truth-sets`: create ground-truth set.
+- `PUT /api/v1/ground-truth-sets/{groundTruthSetId}/records`: upsert labels while draft.
+- `POST /api/v1/ground-truth-sets/{groundTruthSetId}/lock`: lock labels.
+
+### Experiments
+
+- `GET /api/v1/projects/{projectId}/experiments`: list experiments.
+- `POST /api/v1/projects/{projectId}/experiments`: create experiment.
+- `GET /api/v1/experiments/{experimentId}`: experiment detail.
+
+### Evaluation
+
+- `POST /api/v1/projects/{projectId}/evaluations`: create evaluation run.
+- `GET /api/v1/projects/{projectId}/evaluations`: list evaluations.
+- `GET /api/v1/evaluations/{evaluationRunId}`: evaluation detail.
+- `GET /api/v1/evaluations/{evaluationRunId}/items`: document-level results.
+- `GET /api/v1/evaluations/{evaluationRunId}/metrics`: metrics.
+- `GET /api/v1/projects/{projectId}/leaderboard`: benchmark leaderboard.
+
+### Comments and Reports
+
+- `POST /api/v1/comments`: create comment.
+- `PATCH /api/v1/comments/{commentId}`: update or resolve comment.
+- `POST /api/v1/projects/{projectId}/reports`: generate report.
+- `GET /api/v1/reports/{reportId}`: report status and artifact.
+
+### AI Debugger
+
+- `POST /api/v1/runs/{runId}/ai-analyses`: create AI analysis.
+- `GET /api/v1/runs/{runId}/ai-analyses`: list AI analyses.
+- `GET /api/v1/ai-analyses/{analysisId}`: analysis detail with citations.
+
+### Replay
+
+- `GET /api/v1/runs/{runId}/replay`: reconstruct run view from retained artifacts.
+- `POST /api/v1/evaluations/{evaluationRunId}/replay`: recompute metrics from locked versions and retained artifacts.
+- `GET /api/v1/artifacts/{artifactId}/lineage`: parent and child artifact lineage.
+
+## Idempotency
+
+Trace ingestion, uploads, dataset-version creation, evaluation creation, report generation, and AI analysis creation must accept an `Idempotency-Key` header. Repeated requests with the same key and body return the same resource. Repeated requests with the same key and different body return `409 IDEMPOTENCY_CONFLICT`.
+
+## Immutability Rules
+
+Pipeline versions, prompt versions, schema versions, plugin versions, locked ground-truth sets, frozen dataset versions, completed OCR runs, completed evaluation runs, generated reports, and retained artifacts are immutable through the public API. Corrections create new versions or annotations.
+
+## Error Format
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The trace payload is missing required page references.",
+    "correlationId": "req_123"
+  }
+}
+```

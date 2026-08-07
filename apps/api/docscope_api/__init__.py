@@ -1,0 +1,1 @@
+"""DocScope API foundation package."""
