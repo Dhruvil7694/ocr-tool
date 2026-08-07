@@ -8,6 +8,10 @@ Creates projects, manages settings, validates membership, and enforces project-l
 
 Handles upload initiation, checksum calculation, metadata storage, page count detection, and page-render job dispatch.
 
+## ArtifactCatalogService
+
+Stores artifact bytes through the storage boundary, records artifact catalog metadata, writes parent-child lineage edges, and generates signed access only after an authorization hook approves the request.
+
 ## PageRenderService
 
 Converts PDFs and images into page images, thumbnails, and display metadata used by the viewer.

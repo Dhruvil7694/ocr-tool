@@ -36,7 +36,12 @@ def check_s3(settings: Settings) -> bool:
             endpoint_url=settings.s3_endpoint_url,
             aws_access_key_id=settings.s3_access_key_id,
             aws_secret_access_key=settings.s3_secret_access_key,
-            config=BotoConfig(signature_version="s3v4"),
+            region_name=settings.s3_region,
+            config=BotoConfig(
+                signature_version="s3v4",
+                connect_timeout=settings.s3_connect_timeout_seconds,
+                read_timeout=settings.s3_read_timeout_seconds,
+            ),
         )
         client.head_bucket(Bucket=settings.s3_bucket)
         return True

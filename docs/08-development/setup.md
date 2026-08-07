@@ -32,12 +32,16 @@ Use `npm.cmd` on Windows because PowerShell may block `npm.ps1` under the defaul
 
 Local defaults are documented in [.env.example](../../.env.example). The API uses `DOCSCOPE_`-prefixed settings and reads `.env` when present.
 
-P01 local service defaults:
+Local service defaults:
 
 - Postgres: `localhost:15432`, mapped to the Compose container's internal `postgres:5432`.
 - Redis: `localhost:6379`.
 - MinIO API: `localhost:9000`.
 - MinIO console: `localhost:9001`.
+- S3 bucket: `docscope-local`.
+- S3 key prefix: `artifacts`.
+- Signed URL TTL: 300 seconds.
+- Max artifact size: 104857600 bytes for local defaults.
 - API: `127.0.0.1:8000`.
 - Web: `localhost:3000`.
 
@@ -50,6 +54,8 @@ Start the local dependencies:
 ```powershell
 docker compose up -d postgres redis minio minio-init
 ```
+
+The `minio-init` service idempotently creates the local `docscope-local` bucket. P04 storage code may also bootstrap the bucket in local development when `DOCSCOPE_S3_AUTO_CREATE_BUCKET=true`; production bucket creation should be managed outside the application.
 
 Apply the migration baseline:
 
@@ -90,6 +96,8 @@ The only P01 runtime contracts are:
 
 - `GET /healthz` for API process liveness.
 - `GET /readyz` for Postgres, Redis, and MinIO readiness.
+
+P04 adds backend artifact storage primitives but no document upload API or artifact browser endpoint.
 
 ## Documentation Rule
 

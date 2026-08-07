@@ -5,7 +5,7 @@
 - Phase ID: P05.
 - Phase name: Jobs and Outbox.
 - Milestone: M3 Core Platform and Persistence.
-- Status: PLANNED.
+- Status: READY.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P03, P04.
 - Risk level: High.

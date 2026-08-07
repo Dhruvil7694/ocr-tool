@@ -10,11 +10,11 @@
 6. Start the web shell from `apps/web` with `npm.cmd run dev`.
 7. Run validation commands before opening a pull request.
 
-## P01 Local Data
+## Local Data
 
-P01 does not include seed product data. The only persisted database object is Alembic's version table after applying the empty foundation migration.
+P04 does not include seed product data. Applying migrations creates the P03 schema, and storage tests may create temporary MinIO objects under `artifacts/` before deleting them.
 
-Future synthetic project, document, OCR, validator, evaluation, comment, and report fixtures belong to later phases and must not be introduced during P01.
+Future synthetic project, document, OCR, validator, evaluation, comment, and report fixtures belong to later phases and must not be introduced during P04.
 
 ## Validation Commands
 
@@ -25,6 +25,7 @@ Backend:
 .\.venv\Scripts\python -m ruff check apps/api
 .\.venv\Scripts\python -m mypy apps/api
 .\.venv\Scripts\python -m pytest apps/api/tests
+.\.venv\Scripts\python -m pytest apps/api/tests/storage
 .\.venv\Scripts\python -m alembic -c infra/migrations/alembic.ini heads
 .\.venv\Scripts\python -m alembic -c infra/migrations/alembic.ini current
 .\.venv\Scripts\celery -A docscope_api.worker:celery_app report

@@ -5,7 +5,7 @@
 - Phase ID: P04.
 - Phase name: Artifact Storage.
 - Milestone: M3 Core Platform and Persistence.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P03.
 - Risk level: High.
@@ -154,6 +154,8 @@ Use [../COMPLETION_REPORT_TEMPLATE.md](../COMPLETION_REPORT_TEMPLATE.md). Includ
 ## Exit Criteria
 
 P04 can move to `COMPLETE` when artifacts can be stored, cataloged, authorized, and traced through lineage.
+
+Completion evidence: storage contracts, S3-compatible adapter, deterministic key policy, artifact catalog persistence, lineage reads/writes, signed read authorization boundary, MinIO round-trip validation, and backend tests passed on 2026-08-07. See [../reports/P04_COMPLETION_REPORT.md](../reports/P04_COMPLETION_REPORT.md).
 
 ## Next Phase Handoff
 

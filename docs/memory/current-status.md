@@ -2,9 +2,9 @@
 
 Date: 2026-08-07
 
-Status: P01 Foundation, P02 Core Domain, and P03 Database and Migrations are complete. P04 Artifact Storage is ready.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, and P04 Artifact Storage are complete. P05 Jobs and Outbox is ready.
 
-Current activity: awaiting Git handoff for completed `P03 Database and Migrations`, then begin `P04 Artifact Storage`.
+Current activity: awaiting Git handoff for completed `P04 Artifact Storage`, then begin `P05 Jobs and Outbox`.
 
 Implementation state:
 
@@ -19,15 +19,26 @@ Implementation state:
 - P01 foundation implementation completed with API, worker, frontend, migrations, local Docker infrastructure, CI quality workflow, and executable validation commands.
 - P02 core domain implementation completed with framework-independent identifiers, value objects, entities, lifecycle transitions, repository protocols, and import-boundary tests.
 - P03 database and migrations completed with 41 documented persistence tables, tenant/project indexes, relational artifact lineage, version tables, jobs/outbox/audit structures, explicit P02 domain mapping helpers, and a frozen Alembic migration snapshot.
+- P04 artifact storage completed with application-facing storage contracts, S3-compatible object storage adapter, deterministic tenant-scoped key policy, artifact catalog and lineage persistence, signed read authorization boundary, checksum validation, MinIO integration tests, and storage configuration defaults.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
 Active phase pointer:
 
-- Current phase ID: P04.
-- Current phase name: Artifact Storage.
+- Current phase ID: P05.
+- Current phase name: Jobs and Outbox.
 - Current phase status: READY.
-- Active phase document: `docs/14-execution/phases/P04_ARTIFACT_STORAGE.md`.
+- Active phase document: `docs/14-execution/phases/P05_JOBS_AND_OUTBOX.md`.
+
+P04 completion evidence:
+
+- Storage tests passed: 18 passed.
+- Full backend tests passed: 72 passed, 1 existing Starlette/FastAPI TestClient warning.
+- Readiness plus storage regression tests passed: 20 passed, 1 existing warning.
+- MinIO/S3 smoke wrote, read, presigned, and deleted `s3://docscope-local/artifacts/smoke/p04-validation`.
+- Alembic remains at `20260807_0002 (head)`.
+- Docker Compose config passed.
+- Ruff format, ruff lint, mypy, Celery report, and architecture-boundary checks passed.
 
 P03 completion evidence:
 

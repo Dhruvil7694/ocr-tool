@@ -35,6 +35,8 @@ Every query must be scoped by organization and project authorization. Background
 
 Object-storage keys must include tenant-scoped prefixes, but authorization must not rely on path naming alone. Signed URLs must be short-lived and generated only after permission checks.
 
+P04 implements this as an application-facing signed-access boundary: callers request access for an artifact identity, an authorization hook approves or denies the action, and only infrastructure storage code generates the object-storage URL. Storage credentials and raw object keys are never exposed through domain entities.
+
 ## Upload Security
 
 - Enforce file type allowlists.
