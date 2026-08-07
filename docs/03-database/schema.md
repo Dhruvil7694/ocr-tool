@@ -8,6 +8,7 @@
 - OCR runs, evaluation runs, raw traces, prompt versions, and normalized artifacts are immutable once completed.
 - Hot list endpoints use cursor pagination and indexes that start with tenant and project identifiers.
 - Benchmark reproducibility depends on explicit dataset versions, ground-truth sets, metric definitions, prompt versions, schema versions, plugin versions, and artifact lineage.
+- P03 stores entity identifiers as bounded strings so persistence can round-trip the P02 typed identifier semantics exactly. A future UUID-only identifier strategy would require an ADR and migration plan.
 
 ## organizations
 

@@ -2,9 +2,9 @@
 
 Date: 2026-08-07
 
-Status: P01 Foundation and P02 Core Domain are complete. P03 Database and Migrations is ready.
+Status: P01 Foundation, P02 Core Domain, and P03 Database and Migrations are complete. P04 Artifact Storage is ready.
 
-Current activity: awaiting implementation of `P03 Database and Migrations` after P02 Git handoff.
+Current activity: awaiting Git handoff for completed `P03 Database and Migrations`, then begin `P04 Artifact Storage`.
 
 Implementation state:
 
@@ -18,15 +18,25 @@ Implementation state:
 - Memory files exist for future AI-assisted development.
 - P01 foundation implementation completed with API, worker, frontend, migrations, local Docker infrastructure, CI quality workflow, and executable validation commands.
 - P02 core domain implementation completed with framework-independent identifiers, value objects, entities, lifecycle transitions, repository protocols, and import-boundary tests.
+- P03 database and migrations completed with 41 documented persistence tables, tenant/project indexes, relational artifact lineage, version tables, jobs/outbox/audit structures, explicit P02 domain mapping helpers, and a frozen Alembic migration snapshot.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
 Active phase pointer:
 
-- Current phase ID: P03.
-- Current phase name: Database and Migrations.
+- Current phase ID: P04.
+- Current phase name: Artifact Storage.
 - Current phase status: READY.
-- Active phase document: `docs/14-execution/phases/P03_DATABASE_AND_MIGRATIONS.md`.
+- Active phase document: `docs/14-execution/phases/P04_ARTIFACT_STORAGE.md`.
+
+P03 completion evidence:
+
+- Migration revision `20260807_0002` is current Alembic head.
+- Fresh-base upgrade applies `20260806_0001` and `20260807_0002`.
+- Downgrade to `20260806_0001`, downgrade to base, and re-upgrade to head passed.
+- Database introspection found 41 expected tables, no missing tables, no extra tables, and two artifact-lineage foreign keys.
+- Backend tests passed: 54 passed, 1 existing Starlette/FastAPI TestClient warning.
+- Ruff format, ruff lint, mypy, persistence tests, Alembic heads/history/current, migration upgrade, downgrade, and re-upgrade passed.
 
 P02 start evidence:
 

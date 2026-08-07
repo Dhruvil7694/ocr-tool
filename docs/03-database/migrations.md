@@ -4,6 +4,18 @@
 
 Use versioned migrations committed with code. Each migration should be reversible where practical and include a short explanation of data impact.
 
+## Applied Migrations
+
+### `20260806_0001_empty_foundation`
+
+Data impact: creates the Alembic foundation revision only. No product tables are created.
+
+### `20260807_0002_core_persistence_schema`
+
+Data impact: creates the P03 core persistence schema with 41 documented tables for identity, projects, documents, pages, artifacts, lineage, versioned entities, runs, datasets, ground truth, validation, metrics, jobs, outbox events, and audit logs.
+
+The revision uses a frozen P03 schema snapshot so future runtime model changes cannot alter the historical migration behavior. It supports downgrade to `20260806_0001` and fresh-base upgrade through both revisions.
+
 ## Initial Migration Order
 
 1. Users, organizations, sessions, and membership tables.

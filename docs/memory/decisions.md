@@ -88,3 +88,27 @@ Consequences:
 - Repository definitions are Protocol interfaces only; P03 owns concrete persistence implementations.
 - Domain entities expose provenance, artifact lineage, lifecycle state, and version references without storage paths, database annotations, API schemas, or worker behavior.
 - Import-boundary tests must fail if framework or infrastructure imports enter `docscope_domain`.
+
+## P03 Persistence Identifier Strategy
+
+Decision: store DocScope entity identifiers as bounded strings in the P03 Postgres schema.
+
+Reason: P02 typed identifiers are framework-independent stable strings rather than UUID-only values. Persistence must round-trip those identifiers without changing domain meaning.
+
+Consequences:
+
+- Primary and foreign keys use `String(128)` in SQLAlchemy metadata.
+- Mapping helpers convert persistence rows back into the correct typed domain identifiers.
+- Future migration to UUID-only identifiers would require an ADR and compatibility migration.
+
+## P03 Frozen Migration Snapshot
+
+Decision: Alembic revision `20260807_0002` imports a frozen P03 schema snapshot instead of the live runtime schema metadata.
+
+Reason: committed migrations must remain deterministic when future phases evolve the active persistence model.
+
+Consequences:
+
+- Runtime schema metadata lives in `docscope_api.infrastructure.database.schema`.
+- The migration snapshot lives in `docscope_api.infrastructure.database.schema_snapshots.p03_core`.
+- Future schema changes must create new migrations rather than editing the P03 snapshot.

@@ -23,7 +23,8 @@ Completed planning work:
 - AI working agreement for future implementation sessions.
 - P01 Foundation application skeleton and execution baseline.
 - P02 Core Domain framework-independent domain model and repository protocol baseline.
+- P03 Database and Migrations persistence schema, frozen Alembic migration, indexes, constraints, lineage tables, version tables, jobs/outbox/audit structures, and domain mapping helpers.
 
 Completion scope note:
 
-Documentation architecture, execution planning, planning readiness, the P01 runtime skeleton, and the P02 core domain are complete. No product capability exists yet beyond health, readiness, migration baseline, worker bootstrap, frontend shell, Docker Compose infrastructure, validation tooling, and framework-independent domain contracts.
+Documentation architecture, execution planning, planning readiness, the P01 runtime skeleton, the P02 core domain, and the P03 persistence model are complete. No product workflow capability exists yet beyond health, readiness, migration execution, worker bootstrap, frontend shell, Docker Compose infrastructure, validation tooling, framework-independent domain contracts, and database schema foundations.

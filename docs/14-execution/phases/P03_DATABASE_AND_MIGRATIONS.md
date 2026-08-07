@@ -5,7 +5,7 @@
 - Phase ID: P03.
 - Phase name: Database and Migrations.
 - Milestone: M3 Core Platform and Persistence.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P02.
 - Risk level: High.
@@ -152,6 +152,8 @@ Use [../COMPLETION_REPORT_TEMPLATE.md](../COMPLETION_REPORT_TEMPLATE.md). Includ
 ## Exit Criteria
 
 P03 can move to `COMPLETE` when schema migrations are reproducible, tested, and aligned with domain contracts.
+
+Completion evidence: revision `20260807_0002` creates the 41 documented P03 tables, uses a frozen schema snapshot for deterministic migration replay, preserves P02 domain/persistence separation, and passed downgrade/re-upgrade plus fresh-base upgrade validation on 2026-08-07. See [../reports/P03_COMPLETION_REPORT.md](../reports/P03_COMPLETION_REPORT.md).
 
 ## Next Phase Handoff
 

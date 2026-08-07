@@ -4,18 +4,19 @@
 
 - Project name: DocScope.
 - Architecture version: ADR-0001 through ADR-0003 accepted; trace-first MVP with captured-artifact replay.
-- Documentation version: 0.0.5 P02 completion baseline.
+- Documentation version: 0.0.7 P03 completion baseline.
 - Current milestone: M3 Core Platform and Persistence.
-- Current phase ID: P03.
-- Current phase name: Database and Migrations.
+- Current phase ID: P04.
+- Current phase name: Artifact Storage.
 - Current phase status: READY.
-- Active branch: feature/p02-core-domain; P02 implementation is complete locally and not pushed or merged.
+- Active branch: feature/p03-database-and-migrations; P03 implementation is complete locally and not pushed or merged.
 - Last updated timestamp policy: update this file with the local date whenever phase status, blocker state, dependency state, or completion evidence changes.
-- Overall implementation progress: 11.61 percent implementation complete; P01 and P02 contribute 13 of 112 planned implementation points.
+- Overall implementation progress: 23.21 percent implementation complete; P01, P02, and P03 contribute 26 of 112 planned implementation points.
 - Current blocker summary: no blocker recorded.
 - Pre-implementation inspection: workspace root contained only `docs`; no application implementation existed outside documentation; P01 was the only `READY` phase before implementation.
 - P01 completion evidence: backend, frontend, migration, worker, Docker Compose, Docker image build, health, and readiness validation passed on 2026-08-06. See [reports/P01_COMPLETION_REPORT.md](reports/P01_COMPLETION_REPORT.md).
 - P02 completion evidence: domain invariants, lifecycle transitions, repository protocols, and import-boundary checks passed on 2026-08-07. See [reports/P02_COMPLETION_REPORT.md](reports/P02_COMPLETION_REPORT.md).
+- P03 completion evidence: 41 documented persistence tables, indexes, constraints, mapping helpers, frozen migration snapshot, migration downgrade/re-upgrade, fresh-base upgrade, and backend validation passed on 2026-08-07. See [reports/P03_COMPLETION_REPORT.md](reports/P03_COMPLETION_REPORT.md).
 - Milestone numbering note: M1 is Documentation and Product Foundation from [../09-project-management/milestones.md](../09-project-management/milestones.md). Implementation execution begins at M2 intentionally.
 
 ## Product Principles
@@ -101,8 +102,8 @@ The requested `P08_EVALUATION_ENGINE` phase would conflict with existing archite
 |---|---|---|---|---|---|---|---|---|
 | P01 | Foundation | M2 | COMPLETE | None | Application skeleton, tooling baseline, health checks, local docs | Medium | M | [P01_FOUNDATION.md](phases/P01_FOUNDATION.md) |
 | P02 | Core Domain | M3 | COMPLETE | P01 | Domain contracts and Clean Architecture boundaries | High | L | [P02_CORE_DOMAIN.md](phases/P02_CORE_DOMAIN.md) |
-| P03 | Database and Migrations | M3 | READY | P02 | Postgres schema and Alembic migration baseline | High | XL | [P03_DATABASE_AND_MIGRATIONS.md](phases/P03_DATABASE_AND_MIGRATIONS.md) |
-| P04 | Artifact Storage | M3 | PLANNED | P03 | Artifact catalog, storage abstraction, lineage primitives | High | L | [P04_ARTIFACT_STORAGE.md](phases/P04_ARTIFACT_STORAGE.md) |
+| P03 | Database and Migrations | M3 | COMPLETE | P02 | Postgres schema and Alembic migration baseline | High | XL | [P03_DATABASE_AND_MIGRATIONS.md](phases/P03_DATABASE_AND_MIGRATIONS.md) |
+| P04 | Artifact Storage | M3 | READY | P03 | Artifact catalog, storage abstraction, lineage primitives | High | L | [P04_ARTIFACT_STORAGE.md](phases/P04_ARTIFACT_STORAGE.md) |
 | P05 | Jobs and Outbox | M3 | PLANNED | P03, P04 | Celery job model, Redis queue wiring, durable outbox | High | L | [P05_JOBS_AND_OUTBOX.md](phases/P05_JOBS_AND_OUTBOX.md) |
 | P06 | Canonical Trace Ingestion | M4 | PLANNED | P02, P03, P04, P05 | Canonical trace API, idempotency, normalization | Critical | XL | [P06_CANONICAL_TRACE_INGESTION.md](phases/P06_CANONICAL_TRACE_INGESTION.md) |
 | P07 | Trace and Artifact Explorer | M4 | PLANNED | P06 | Viewer surfaces for runs, fields, boxes, tables, lineage | High | L | [P07_TRACE_AND_ARTIFACT_EXPLORER.md](phases/P07_TRACE_AND_ARTIFACT_EXPLORER.md) |
@@ -152,9 +153,9 @@ Total planned implementation weight: 112 points. A phase contributes weight only
 
 ## Current Execution Pointer
 
-- Exact current phase: P03 Database and Migrations.
-- Exact next action: begin P03 only after the P02 branch is reviewed and its Git handoff is complete; read [phases/P03_DATABASE_AND_MIGRATIONS.md](phases/P03_DATABASE_AND_MIGRATIONS.md), [PROMPT_CONTRACT.md](PROMPT_CONTRACT.md), and [../memory/AI_WORKING_AGREEMENT.md](../memory/AI_WORKING_AGREEMENT.md), then map the P02 domain contracts to persistence without changing their meaning.
-- Exact phase document Codex must read: [phases/P03_DATABASE_AND_MIGRATIONS.md](phases/P03_DATABASE_AND_MIGRATIONS.md).
+- Exact current phase: P04 Artifact Storage.
+- Exact next action: perform Git handoff for completed P03, then begin P04 only after reading [phases/P04_ARTIFACT_STORAGE.md](phases/P04_ARTIFACT_STORAGE.md), [PROMPT_CONTRACT.md](PROMPT_CONTRACT.md), and [../memory/AI_WORKING_AGREEMENT.md](../memory/AI_WORKING_AGREEMENT.md).
+- Exact phase document Codex must read: [phases/P04_ARTIFACT_STORAGE.md](phases/P04_ARTIFACT_STORAGE.md).
 - Files that must be updated when work completes:
   - [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md)
   - [../memory/current-status.md](../memory/current-status.md)

@@ -5,7 +5,7 @@
 - Phase ID: P04.
 - Phase name: Artifact Storage.
 - Milestone: M3 Core Platform and Persistence.
-- Status: PLANNED.
+- Status: READY.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P03.
 - Risk level: High.
