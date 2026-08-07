@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "docscope-foundation"
 version = "0.1.0"
-description = "DocScope P01 foundation API and worker skeleton."
+description = "DocScope foundation API, worker skeleton, and core domain."
 requires-python = ">=3.13"
 dependencies = [
   "alembic>=1.14,<2",
@@ -47,6 +47,6 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.mypy]
 python_version = "3.13"
 mypy_path = "apps/api"
-packages = ["docscope_api"]
+packages = ["docscope_api", "docscope_domain"]
 strict = true
 ignore_missing_imports = true

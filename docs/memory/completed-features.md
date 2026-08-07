@@ -22,7 +22,8 @@ Completed planning work:
 - Execution planning system under `docs/14-execution/`.
 - AI working agreement for future implementation sessions.
 - P01 Foundation application skeleton and execution baseline.
+- P02 Core Domain framework-independent domain model and repository protocol baseline.
 
 Completion scope note:
 
-Documentation architecture, execution planning, planning readiness, and the P01 runtime skeleton are complete. No product capability exists yet beyond health, readiness, migration baseline, worker bootstrap, frontend shell, Docker Compose infrastructure, and validation tooling.
+Documentation architecture, execution planning, planning readiness, the P01 runtime skeleton, and the P02 core domain are complete. No product capability exists yet beyond health, readiness, migration baseline, worker bootstrap, frontend shell, Docker Compose infrastructure, validation tooling, and framework-independent domain contracts.

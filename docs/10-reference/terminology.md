@@ -36,6 +36,22 @@ Stored artifacts that support a claim, validation result, AI explanation, commen
 
 The parent-child chain that connects source document, rendered pages, preprocessing outputs, raw traces, normalized traces, extracted fields, validations, metrics, and reports.
 
+## Project Scope
+
+The organization and project identity required to access project-scoped domain records.
+
+## Document Scope
+
+The organization, project, and document identity required to access document-scoped domain records.
+
+## Version Reference
+
+An immutable reference to a versioned object such as a pipeline, prompt, schema, plugin, metric definition, dataset, ground-truth set, validator, or business rule.
+
+## Provenance
+
+The domain record of which producer type and version created an artifact, optionally including the producing execution, stage, or plugin version.
+
 ## Experiment
 
 A named comparison of baseline and candidate pipeline versions against a dataset version and ground-truth set.

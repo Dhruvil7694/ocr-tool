@@ -12,6 +12,9 @@
 - Use cases live in application services.
 - Framework-specific controllers live in presentation modules.
 - Database, storage, queue, OCR, and AI SDK integrations live in infrastructure modules.
+- The implemented P02 domain package is `apps/api/docscope_domain`.
+- Domain entities and value objects must remain framework-independent and must not import `docscope_api`.
+- Repository interfaces in P02 are `typing.Protocol` definitions only; concrete SQLAlchemy implementations belong to P03.
 
 ## Error Handling
 
@@ -37,6 +40,7 @@
 - Integration-test repositories, ingestion, and workers.
 - End-to-end-test core user flows.
 - Regression-test benchmark calculations with fixed fixtures.
+- Keep import-boundary tests for the domain package in the backend test suite.
 
 ## Commits
 

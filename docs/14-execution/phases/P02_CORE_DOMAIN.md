@@ -5,7 +5,7 @@
 - Phase ID: P02.
 - Phase name: Core Domain.
 - Milestone: M3 Core Platform and Persistence.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P01.
 - Risk level: High.
@@ -157,3 +157,14 @@ P02 can move to `COMPLETE` when core domain contracts are test-covered and ready
 ## Next Phase Handoff
 
 P03 can assume stable domain names, ids, statuses, and repository boundaries for migration mapping.
+
+## Completion Evidence
+
+- Completion report: [../reports/P02_COMPLETION_REPORT.md](../reports/P02_COMPLETION_REPORT.md).
+- Completed on: 2026-08-07.
+- Status transition: `READY` -> `IN_PROGRESS` -> `IN_REVIEW` -> `COMPLETE`.
+- P03 status after completion: `READY`.
+- Domain package: `apps/api/docscope_domain`.
+- Domain tests: 31 passed.
+- Backend test suite: 38 passed.
+- Import-boundary test verifies the domain package cannot import framework, infrastructure, queue, storage, or HTTP dependencies.

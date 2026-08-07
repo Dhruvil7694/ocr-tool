@@ -5,7 +5,7 @@
 - Phase ID: P03.
 - Phase name: Database and Migrations.
 - Milestone: M3 Core Platform and Persistence.
-- Status: PLANNED.
+- Status: READY.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P02.
 - Risk level: High.

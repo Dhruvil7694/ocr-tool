@@ -75,3 +75,16 @@ Consequences:
 - Local `DOCSCOPE_DATABASE_URL` uses `localhost:15432`.
 - Compose service-to-service URLs still use `postgres:5432`.
 - Setup and local-development docs must preserve this distinction.
+
+## P02 Domain Package Boundary
+
+Decision: place the P02 core domain in `apps/api/docscope_domain` as a pure Python package with no imports from `docscope_api`, FastAPI, SQLAlchemy, Alembic, Celery, Redis, boto3, storage SDKs, or HTTP clients.
+
+Reason: P02 needs stable domain meaning before P03 persistence exists, and the P01 packaging baseline already discovers Python packages under `apps/api`.
+
+Consequences:
+
+- `pyproject.toml` type checking includes both `docscope_api` and `docscope_domain`.
+- Repository definitions are Protocol interfaces only; P03 owns concrete persistence implementations.
+- Domain entities expose provenance, artifact lineage, lifecycle state, and version references without storage paths, database annotations, API schemas, or worker behavior.
+- Import-boundary tests must fail if framework or infrastructure imports enter `docscope_domain`.
