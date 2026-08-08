@@ -1,6 +1,6 @@
 # Completed Features
 
-No application features are implemented yet.
+Application features and platform foundations implemented so far:
 
 Completed planning work:
 
@@ -26,7 +26,8 @@ Completed planning work:
 - P03 Database and Migrations persistence schema, frozen Alembic migration, indexes, constraints, lineage tables, version tables, jobs/outbox/audit structures, and domain mapping helpers.
 - P04 Artifact Storage storage contracts, S3-compatible adapter, deterministic object keys, checksum validation, artifact catalog persistence, lineage operations, signed access boundary, and MinIO integration validation.
 - P05 Jobs and Outbox SQL-backed idempotent job service, bounded retry and terminal failure handling, stale-running recovery, PostgreSQL `FOR UPDATE SKIP LOCKED` claim behavior, transactional outbox store, retryable dispatcher baseline, and Celery/Redis queue routing.
+- P06 Canonical Trace Ingestion versioned trace API, trace schema endpoint, canonical trace validation, provider-independent normalization, idempotent replay detection, raw and normalized trace artifact retention, table-cell artifacts, artifact lineage, relational run/field/box/table projection, and `trace.ingested` outbox event emission.
 
 Completion scope note:
 
-Documentation architecture, execution planning, planning readiness, the P01 runtime skeleton, the P02 core domain, the P03 persistence model, the P04 artifact storage layer, and the P05 jobs/outbox foundation are complete. No product workflow capability exists yet beyond health, readiness, migration execution, worker bootstrap, frontend shell, Docker Compose infrastructure, validation tooling, framework-independent domain contracts, database schema foundations, backend artifact byte/catalog primitives, and durable async orchestration primitives.
+Documentation architecture, execution planning, planning readiness, the P01 runtime skeleton, the P02 core domain, the P03 persistence model, the P04 artifact storage layer, the P05 jobs/outbox foundation, and the P06 external trace ingestion path are complete. The product can now ingest provider-independent traces into retained artifacts and queryable run projections, but no trace explorer UI, evaluation engine, internal OCR execution, AI debugger, or production-hardening work has been implemented.

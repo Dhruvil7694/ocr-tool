@@ -1,11 +1,20 @@
-from fastapi import FastAPI, Response, status
+from collections.abc import Callable
 
+from fastapi import FastAPI, HTTPException, Request, Response, status
+from fastapi.responses import JSONResponse
+
+from docscope_api.api.traces import build_trace_router
+from docscope_api.application.traces import TraceIngestionService
 from docscope_api.config import Settings, get_settings
 from docscope_api.logging import configure_logging
 from docscope_api.readiness import check_readiness
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    trace_service_factory: Callable[[], TraceIngestionService] | None = None,
+) -> FastAPI:
     resolved_settings = settings or get_settings()
     configure_logging(resolved_settings.log_level)
 
@@ -15,6 +24,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         docs_url="/docs",
         redoc_url=None,
     )
+
+    @app.exception_handler(HTTPException)
+    async def http_exception_handler(
+        request: Request,
+        exc: HTTPException,
+    ) -> JSONResponse:
+        if isinstance(exc.detail, dict) and "error" in exc.detail:
+            return JSONResponse(status_code=exc.status_code, content=exc.detail)
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
 
     @app.get("/healthz", tags=["foundation"])
     def health() -> dict[str, str]:
@@ -31,6 +49,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not ready:
             response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
         return {"status": "ready" if ready else "not_ready", "checks": checks}
+
+    app.include_router(build_trace_router(resolved_settings, service_factory=trace_service_factory))
 
     return app
 

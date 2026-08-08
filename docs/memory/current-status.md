@@ -2,9 +2,9 @@
 
 Date: 2026-08-08
 
-Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, and P05 Jobs and Outbox are complete. P06 Canonical Trace Ingestion is ready and unimplemented.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, and P06 Canonical Trace Ingestion are complete. P07 Trace and Artifact Explorer is ready and unimplemented.
 
-Current activity: begin only `P06 Canonical Trace Ingestion` after reading the P06 phase document and execution protocol.
+Current activity: perform the P06 Git handoff when approved, then implement only `P07 Trace and Artifact Explorer`.
 
 Implementation state:
 
@@ -21,19 +21,29 @@ Implementation state:
 - P03 database and migrations completed with 41 documented persistence tables, tenant/project indexes, relational artifact lineage, version tables, jobs/outbox/audit structures, explicit P02 domain mapping helpers, and a frozen Alembic migration snapshot.
 - P04 artifact storage completed with application-facing storage contracts, S3-compatible object storage adapter, deterministic tenant-scoped key policy, artifact catalog and lineage persistence, signed read authorization boundary, checksum validation, MinIO integration tests, and storage configuration defaults.
 - P05 jobs and outbox completed with SQL-backed idempotent jobs, bounded retries, stale-running recovery, PostgreSQL `FOR UPDATE SKIP LOCKED` claiming, transactional outbox persistence, bounded dispatch failure handling, and Celery/Redis queue routing.
+- P06 canonical trace ingestion completed with a versioned project trace API, schema endpoint, contract validation, provider-independent normalization, idempotent replay detection, raw and normalized retained artifacts, table-cell artifacts, artifact lineage, OCR/VLM run projections, fields, boxes, tables, and `trace.ingested` outbox events.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
 Current blocker:
 
-- No active blocker. The previous P05 blocker was resolved on 2026-08-08: Docker Desktop's Linux engine is reachable, Compose shows the DocScope Postgres service healthy on `localhost:15432`, Alembic reports `20260807_0002 (head)`, PostgreSQL-backed locking tests ran with no skips, and the full P05 validation matrix passed.
+- No active blocker.
 
 Active phase pointer:
 
-- Current phase ID: P06.
-- Current phase name: Canonical Trace Ingestion.
+- Current phase ID: P07.
+- Current phase name: Trace and Artifact Explorer.
 - Current phase status: READY.
-- Active phase document: `docs/14-execution/phases/P06_CANONICAL_TRACE_INGESTION.md`.
+- Active phase document: `docs/14-execution/phases/P07_TRACE_AND_ARTIFACT_EXPLORER.md`.
+
+P06 completion evidence:
+
+- Focused P06 trace tests passed: 12 passed, 0 skipped, 2 existing Starlette deprecation warnings.
+- Full backend tests passed: 97 passed, 0 skipped, 2 existing Starlette deprecation warnings.
+- Ruff format, ruff lint, and mypy passed.
+- Alembic heads and current both report `20260807_0002 (head)`.
+- Celery app report passed and retained P05 queue routing.
+- Docker Compose config passed with the known local Docker config permission warning.
 
 P04 completion evidence:
 

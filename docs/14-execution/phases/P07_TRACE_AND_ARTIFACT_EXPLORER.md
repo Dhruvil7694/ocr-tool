@@ -5,7 +5,7 @@
 - Phase ID: P07.
 - Phase name: Trace and Artifact Explorer.
 - Milestone: M4 Trace Observability.
-- Status: PLANNED.
+- Status: READY.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P06.
 - Risk level: High.

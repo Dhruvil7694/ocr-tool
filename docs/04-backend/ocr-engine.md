@@ -42,6 +42,22 @@ Canonical OCR output includes:
 - Reading order.
 - Provider metadata.
 
+## P06 Canonical Trace Ingestion
+
+P06 implements observation of external OCR/VLM pipelines, not provider execution. External systems submit a versioned canonical trace to `POST /api/v1/projects/{projectId}/traces`.
+
+The ingestion service validates trace identity, terminal run status, schema version, stage DAG structure, timestamp order, artifact references, page references, field-to-box references, and failure evidence. It then stores:
+
+- The exact raw payload as a `raw_trace` artifact.
+- A normalized DocScope trace as a `normalized_trace` artifact.
+- Table cell JSON as table-cell artifacts when cells are present.
+- OCR/VLM run metadata in `ocr_runs`.
+- Extracted fields, bounding boxes, and tables in relational projections.
+- Artifact lineage linking source artifacts, raw traces, normalized traces, and derived table-cell artifacts.
+- A transactional `trace.ingested` outbox event.
+
+Idempotency is based on the request header plus canonical raw payload checksum. A repeated request with the same body returns the existing run; the same identity with a different body fails with an idempotency conflict.
+
 ## Page Pipeline
 
 1. Validate uploaded file type and size.

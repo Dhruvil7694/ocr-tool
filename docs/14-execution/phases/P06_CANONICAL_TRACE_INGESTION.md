@@ -5,7 +5,7 @@
 - Phase ID: P06.
 - Phase name: Canonical Trace Ingestion.
 - Milestone: M4 Trace Observability.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P02, P03, P04, P05.
 - Risk level: Critical.
@@ -131,6 +131,12 @@ Use established backend test, contract-test, static-analysis, and lint commands.
 - Required docs and memory updated.
 - Completion report produced.
 - P07 and P08 remain unimplemented.
+
+## Completion Evidence
+
+Completed on 2026-08-08. P06 implemented the versioned canonical trace ingestion endpoint, trace schema endpoint, application validation and normalization service, SQL projection store, retained raw and normalized trace artifacts, table-cell artifacts, artifact lineage, idempotency conflict handling, and transactional outbox emission.
+
+Validation passed with Ruff format/lint, mypy, focused P06 tests, full backend tests, Alembic head/current checks, Celery app loading, and Docker Compose config validation. See [../reports/P06_COMPLETION_REPORT.md](../reports/P06_COMPLETION_REPORT.md).
 
 ## Rollback and Recovery
 

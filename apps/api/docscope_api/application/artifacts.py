@@ -17,6 +17,7 @@ from docscope_domain import (
     Checksum,
     DocumentId,
     PageId,
+    PipelineExecutionId,
     ProducerType,
     ProjectScope,
     Provenance,
@@ -111,6 +112,7 @@ class ArtifactCreateCommand:
     created_at: datetime
     document_id: DocumentId | None = None
     page_id: PageId | None = None
+    execution_id: PipelineExecutionId | None = None
     logical_role: str | None = None
     parents: Sequence[ArtifactParent] = ()
 
@@ -237,6 +239,7 @@ class ArtifactCatalogService:
             provenance=Provenance(
                 producer_type=command.producer_type,
                 producer_version=command.producer_version,
+                execution_id=command.execution_id,
             ),
             artifact_version=command.artifact_version,
             created_at=command.created_at,

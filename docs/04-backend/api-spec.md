@@ -56,6 +56,18 @@ Filtering uses explicit query parameters for common filters and rejects unknown 
 - `GET /api/v1/runs/{runId}/artifacts`: run artifacts.
 - `GET /api/v1/runs/{runId}/lineage`: artifact and processing lineage.
 
+#### P06 Trace Ingestion Contract
+
+`POST /api/v1/projects/{projectId}/traces` accepts canonical trace schema version `1` and requires `Idempotency-Key`. The path `projectId` must match `project_id` in the payload.
+
+Required trace identity fields are `trace_id`, `execution_id`, `organization_id`, `project_id`, `document_id`, `pipeline`, `status`, `started_at`, `finished_at`, and at least one stage. Accepted terminal run statuses are `succeeded`, `failed`, and `canceled`; failed runs must include error evidence.
+
+Stages form a deterministic DAG. Stage IDs and order values must be unique, parents must exist, self-parent edges are invalid, and cycles are rejected. Built-in stage types include preprocessing, OCR, layout, table extraction, chunking, VLM inference, field extraction, validation, and custom extension stages. Custom stages must declare an extension type in metadata.
+
+Referenced document, page, artifact, pipeline, prompt, schema, and plugin IDs must already exist in the relevant project scope when supplied. Raw provider payloads and normalized DocScope traces are retained as artifacts. Table cell JSON is retained as a separate artifact when table cells are present. Artifact lineage connects referenced source artifacts to the raw trace, the raw trace to the normalized trace, and the normalized trace to table-cell artifacts.
+
+Successful creation returns `201` with trace/run/artifact IDs. A repeated request with the same idempotency key and canonical body returns `200` with the same run. A reused idempotency key or execution identity with a different body returns `409 IDEMPOTENCY_CONFLICT`. Validation failures return the documented error envelope and must not create a partial run.
+
 ### Versions and Extensions
 
 - `GET /api/v1/projects/{projectId}/pipeline-versions`: list pipeline versions.
