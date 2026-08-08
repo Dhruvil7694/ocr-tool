@@ -9,7 +9,7 @@
 - Current phase ID: P07.
 - Current phase name: Trace and Artifact Explorer.
 - Current phase status: READY.
-- Active branch: feature/p06-canonical-trace-ingestion; P06 implementation is complete and uncommitted, and P07 is ready but unimplemented.
+- Active branch: feature/p07-trace-and-artifact-explorer; P06 implementation is complete and P07 is ready but unimplemented.
 - Last updated timestamp policy: update this file with the local date whenever phase status, blocker state, dependency state, or completion evidence changes.
 - Overall implementation progress: 49.11 percent implementation complete; P01 through P06 contribute 55 of 112 planned implementation points.
 - Current blocker summary: No active blocker.
@@ -157,7 +157,7 @@ Total planned implementation weight: 112 points. A phase contributes weight only
 ## Current Execution Pointer
 
 - Exact current phase: P07 Trace and Artifact Explorer.
-- Exact next action: perform the P06 Git handoff when approved, then implement only P07 Trace and Artifact Explorer after reading the P07 phase document and required execution protocol docs.
+- Exact next action: implement only P07 Trace and Artifact Explorer after reading the P07 phase document and required execution protocol docs.
 - Exact phase document Codex must read: [phases/P07_TRACE_AND_ARTIFACT_EXPLORER.md](phases/P07_TRACE_AND_ARTIFACT_EXPLORER.md).
 - Files that must be updated when work completes:
   - [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md)

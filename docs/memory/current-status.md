@@ -4,7 +4,7 @@ Date: 2026-08-08
 
 Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, and P06 Canonical Trace Ingestion are complete. P07 Trace and Artifact Explorer is ready and unimplemented.
 
-Current activity: perform the P06 Git handoff when approved, then implement only `P07 Trace and Artifact Explorer`.
+Current activity: implement only `P07 Trace and Artifact Explorer` after the P06 handoff branch exists.
 
 Implementation state:
 
