@@ -42,19 +42,23 @@ Filtering uses explicit query parameters for common filters and rejects unknown 
 - `GET /api/v1/documents/{documentId}`: document detail.
 - `GET /api/v1/documents/{documentId}/pages`: list pages.
 - `GET /api/v1/documents/{documentId}/pages/{pageNumber}`: page metadata.
-- `GET /api/v1/artifacts/{artifactId}/download-url`: authorized short-lived download URL.
+- `GET /api/v1/projects/{projectId}/artifacts/{artifactId}/download-url`: authorized short-lived download URL.
 
 ### Traces and OCR Runs
 
 - `POST /api/v1/projects/{projectId}/traces`: ingest external run trace.
 - `GET /api/v1/projects/{projectId}/trace-schema`: canonical trace schema and examples.
-- `GET /api/v1/documents/{documentId}/runs`: list runs.
-- `GET /api/v1/runs/{runId}`: run detail.
-- `GET /api/v1/runs/{runId}/fields`: extracted fields.
-- `GET /api/v1/runs/{runId}/boxes`: bounding boxes.
-- `GET /api/v1/runs/{runId}/tables`: extracted tables.
-- `GET /api/v1/runs/{runId}/artifacts`: run artifacts.
-- `GET /api/v1/runs/{runId}/lineage`: artifact and processing lineage.
+- `GET /api/v1/projects/{projectId}/traces`: cursor-paginated run list.
+- `GET /api/v1/projects/{projectId}/runs/{runId}`: run detail.
+- `GET /api/v1/projects/{projectId}/runs/{runId}/stages`: run stage list.
+- `GET /api/v1/projects/{projectId}/runs/{runId}/stages/{stageId}`: stage detail.
+- `GET /api/v1/projects/{projectId}/runs/{runId}/fields`: extracted fields.
+- `GET /api/v1/projects/{projectId}/runs/{runId}/boxes`: bounding boxes.
+- `GET /api/v1/projects/{projectId}/runs/{runId}/tables`: extracted tables.
+- `GET /api/v1/projects/{projectId}/runs/{runId}/artifacts`: run artifacts.
+- `GET /api/v1/projects/{projectId}/runs/{runId}/lineage`: artifact and processing lineage.
+- `GET /api/v1/projects/{projectId}/artifacts/{artifactId}`: artifact metadata detail.
+- `GET /api/v1/projects/{projectId}/artifacts/{artifactId}/lineage`: artifact lineage.
 
 #### P06 Trace Ingestion Contract
 
@@ -67,6 +71,14 @@ Stages form a deterministic DAG. Stage IDs and order values must be unique, pare
 Referenced document, page, artifact, pipeline, prompt, schema, and plugin IDs must already exist in the relevant project scope when supplied. Raw provider payloads and normalized DocScope traces are retained as artifacts. Table cell JSON is retained as a separate artifact when table cells are present. Artifact lineage connects referenced source artifacts to the raw trace, the raw trace to the normalized trace, and the normalized trace to table-cell artifacts.
 
 Successful creation returns `201` with trace/run/artifact IDs. A repeated request with the same idempotency key and canonical body returns `200` with the same run. A reused idempotency key or execution identity with a different body returns `409 IDEMPOTENCY_CONFLICT`. Validation failures return the documented error envelope and must not create a partial run.
+
+#### P07 Trace Explorer Contract
+
+P07 trace explorer endpoints are read-only and project scoped. The list endpoint supports `limit`, `cursor`, `status`, `document_id`, `pipeline_version_id`, `provider`, `execution_id`, `started_from`, and `started_to`. Responses use cursor pagination with `items`, `nextCursor`, and `hasMore`.
+
+Run detail returns run summary, pipeline identity, replay status, stages, artifacts, fields, boxes, tables, lineage, warnings, errors, and metadata. It reads the normalized DocScope trace artifact for stage and replay context; raw provider payloads are not exposed by default. Missing or unreadable retained normalized artifacts return a partial replay status instead of a blank success state.
+
+Artifact detail returns sanitized catalog metadata and lineage only. Storage locators and object keys are never returned. Short-lived artifact access is available only through the authorized `download-url` endpoint.
 
 ### Versions and Extensions
 
@@ -130,9 +142,9 @@ Successful creation returns `201` with trace/run/artifact IDs. A repeated reques
 
 ### Replay
 
-- `GET /api/v1/runs/{runId}/replay`: reconstruct run view from retained artifacts.
+- `GET /api/v1/projects/{projectId}/runs/{runId}`: reconstruct run view from retained artifacts.
 - `POST /api/v1/evaluations/{evaluationRunId}/replay`: recompute metrics from locked versions and retained artifacts.
-- `GET /api/v1/artifacts/{artifactId}/lineage`: parent and child artifact lineage.
+- `GET /api/v1/projects/{projectId}/artifacts/{artifactId}/lineage`: parent and child artifact lineage.
 
 ## Idempotency
 

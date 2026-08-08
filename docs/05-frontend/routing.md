@@ -6,6 +6,7 @@
 - `/projects`: project list.
 - `/projects/new`: create project.
 - `/projects/[projectId]`: project dashboard.
+- `/projects/[projectId]/traces`: trace and artifact explorer.
 - `/projects/[projectId]/documents`: document list.
 - `/projects/[projectId]/documents/upload`: upload document.
 - `/documents/[documentId]`: document viewer.
@@ -27,7 +28,7 @@
 
 ## Navigation State
 
-Project id, document id, run id, selected page, selected field, and comparison run ids should be URL-addressable when practical so debugging links are shareable.
+Project id, document id, run id, selected stage id, selected artifact id, selected page, selected field, and comparison run ids should be URL-addressable when practical so debugging links are shareable. P07 supports `runId`, `stageId`, and `artifactId` query state on `/projects/[projectId]/traces`.
 
 ## Access Control
 

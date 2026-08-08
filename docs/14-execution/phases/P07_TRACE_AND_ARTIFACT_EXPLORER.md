@@ -5,7 +5,7 @@
 - Phase ID: P07.
 - Phase name: Trace and Artifact Explorer.
 - Milestone: M4 Trace Observability.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P06.
 - Risk level: High.
@@ -120,6 +120,15 @@ Use backend and frontend validation commands established in P01.
 - Required docs and memory updated.
 - Completion report produced.
 - P10 and P12 remain unimplemented.
+
+## Completion Evidence
+
+- Project-scoped P07 read endpoints exist for traces, run detail, stages, fields, boxes, tables, artifacts, run lineage, artifact lineage, and signed artifact access.
+- Explorer service reads normalized trace artifacts for replay/stage context and reports partial replay when retained normalized artifacts are missing or unavailable.
+- Artifact metadata responses exclude storage locators; object access is isolated behind the authorized signed URL endpoint.
+- Frontend route `/projects/[projectId]/traces` provides trace list filtering, cursor loading, run detail, stage selection, extraction panels, lineage inspection, artifact inspector, and URL state for `runId`, `stageId`, and `artifactId`.
+- Backend validation passed: ruff format/check, mypy, P07 explorer tests, and full API test suite.
+- Frontend validation passed: lint, Prettier check, typecheck, and Next production build.
 
 ## Rollback and Recovery
 

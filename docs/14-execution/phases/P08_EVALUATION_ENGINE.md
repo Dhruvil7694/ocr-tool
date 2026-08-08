@@ -5,7 +5,7 @@
 - Phase ID: P08.
 - Phase name: Evaluation Foundation and Validator DSL.
 - Milestone: M5 Evaluation and Benchmarking.
-- Status: PLANNED.
+- Status: READY.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P06.
 - Risk level: High.

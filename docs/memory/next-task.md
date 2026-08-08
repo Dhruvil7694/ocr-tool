@@ -1,15 +1,15 @@
 # Next Task
 
-Implement the current approved implementation phase defined by the master implementation plan.
+Implement the next approved implementation phase defined by the master implementation plan.
 
 Active phase:
 
-- Phase ID: P07.
-- Phase name: Trace and Artifact Explorer.
-- Phase document: `docs/14-execution/phases/P07_TRACE_AND_ARTIFACT_EXPLORER.md`.
+- Phase ID: P08.
+- Phase name: Evaluation Foundation and Validator DSL.
+- Phase document: `docs/14-execution/phases/P08_EVALUATION_ENGINE.md`.
 
 Required first action:
 
-Read the P07 phase document and required execution protocol docs, then implement only trace and artifact explorer capabilities.
+Read the P08 phase document and required execution protocol docs, then implement only deterministic validator and metric-definition foundation capabilities.
 
-Do not implement P08 or any later phase during P07.
+Do not implement P09 or any later phase during P08.

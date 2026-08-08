@@ -2,9 +2,9 @@
 
 Date: 2026-08-08
 
-Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, and P06 Canonical Trace Ingestion are complete. P07 Trace and Artifact Explorer is ready and unimplemented.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, and P07 Trace and Artifact Explorer are complete. P08 Evaluation Foundation and Validator DSL is ready.
 
-Current activity: implement only `P07 Trace and Artifact Explorer` after the P06 handoff branch exists.
+Current activity: P07 is complete and uncommitted; the next implementation phase is `P08 Evaluation Foundation and Validator DSL`.
 
 Implementation state:
 
@@ -22,6 +22,7 @@ Implementation state:
 - P04 artifact storage completed with application-facing storage contracts, S3-compatible object storage adapter, deterministic tenant-scoped key policy, artifact catalog and lineage persistence, signed read authorization boundary, checksum validation, MinIO integration tests, and storage configuration defaults.
 - P05 jobs and outbox completed with SQL-backed idempotent jobs, bounded retries, stale-running recovery, PostgreSQL `FOR UPDATE SKIP LOCKED` claiming, transactional outbox persistence, bounded dispatch failure handling, and Celery/Redis queue routing.
 - P06 canonical trace ingestion completed with a versioned project trace API, schema endpoint, contract validation, provider-independent normalization, idempotent replay detection, raw and normalized retained artifacts, table-cell artifacts, artifact lineage, OCR/VLM run projections, fields, boxes, tables, and `trace.ingested` outbox events.
+- P07 trace and artifact explorer completed with project-scoped read APIs, cursor-paginated trace list, run/stage/field/box/table/artifact/lineage views, authorized signed artifact access, partial replay handling, and a frontend trace explorer route.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
@@ -31,10 +32,18 @@ Current blocker:
 
 Active phase pointer:
 
-- Current phase ID: P07.
-- Current phase name: Trace and Artifact Explorer.
+- Current phase ID: P08.
+- Current phase name: Evaluation Foundation and Validator DSL.
 - Current phase status: READY.
-- Active phase document: `docs/14-execution/phases/P07_TRACE_AND_ARTIFACT_EXPLORER.md`.
+- Active phase document: `docs/14-execution/phases/P08_EVALUATION_ENGINE.md`.
+
+P07 completion evidence:
+
+- Focused P07 explorer tests passed: 6 passed, 0 skipped, 1 existing Starlette deprecation warning.
+- Full backend tests passed: 103 passed, 0 skipped, 2 existing Starlette deprecation warnings.
+- Backend ruff format, ruff lint, and mypy passed.
+- Frontend lint, Prettier format check, typecheck, and Next production build passed.
+- `.gitignore` continues to exclude generated caches, local environments, Node dependencies, build output, secrets, local databases, and local runtime storage.
 
 P06 completion evidence:
 
