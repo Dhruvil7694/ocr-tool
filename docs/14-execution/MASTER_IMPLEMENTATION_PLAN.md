@@ -9,7 +9,7 @@
 - Current phase ID: P08.
 - Current phase name: Evaluation Foundation and Validator DSL.
 - Current phase status: READY.
-- Active branch: feature/p07-trace-and-artifact-explorer; P07 implementation is complete and uncommitted, and P08 is ready but unimplemented.
+- Active branch: feature/p08-evaluation-foundation; P07 implementation is complete and P08 is ready but unimplemented.
 - Last updated timestamp policy: update this file with the local date whenever phase status, blocker state, dependency state, or completion evidence changes.
 - Overall implementation progress: 56.25 percent implementation complete; P01 through P07 contribute 63 of 112 planned implementation points.
 - Current blocker summary: No active blocker.

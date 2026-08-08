@@ -1,10 +1,10 @@
 # Current Status
 
-Date: 2026-08-08
+Date: 2026-08-09
 
 Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, and P07 Trace and Artifact Explorer are complete. P08 Evaluation Foundation and Validator DSL is ready.
 
-Current activity: P07 is complete and uncommitted; the next implementation phase is `P08 Evaluation Foundation and Validator DSL`.
+Current activity: implement only `P08 Evaluation Foundation and Validator DSL` after the P07 handoff branch exists.
 
 Implementation state:
 
