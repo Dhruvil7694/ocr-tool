@@ -155,7 +155,7 @@ Total planned implementation weight: 112 points. A phase contributes weight only
 ## Current Execution Pointer
 
 - Exact current phase: P05 Jobs and Outbox.
-- Exact next action: perform Git handoff for completed P04, then begin P05 only after reading [phases/P05_JOBS_AND_OUTBOX.md](phases/P05_JOBS_AND_OUTBOX.md), [PROMPT_CONTRACT.md](PROMPT_CONTRACT.md), and [../memory/AI_WORKING_AGREEMENT.md](../memory/AI_WORKING_AGREEMENT.md).
+- Exact next action: begin P05 only after reading [phases/P05_JOBS_AND_OUTBOX.md](phases/P05_JOBS_AND_OUTBOX.md), [IMPLEMENTATION_PROTOCOL.md](IMPLEMENTATION_PROTOCOL.md), [PROMPT_CONTRACT.md](PROMPT_CONTRACT.md), and [../memory/AI_WORKING_AGREEMENT.md](../memory/AI_WORKING_AGREEMENT.md).
 - Exact phase document Codex must read: [phases/P05_JOBS_AND_OUTBOX.md](phases/P05_JOBS_AND_OUTBOX.md).
 - Files that must be updated when work completes:
   - [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md)

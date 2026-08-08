@@ -1,49 +1,42 @@
 # Prompt Contract
 
-## Required Reading Order
+## Purpose
 
-Every future Codex implementation prompt must instruct Codex to read:
+This file defines the concise prompt shape for future DocScope implementation sessions. Permanent execution rules live in [IMPLEMENTATION_PROTOCOL.md](IMPLEMENTATION_PROTOCOL.md); prompts should reference that protocol instead of duplicating it.
 
-1. [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md)
-2. The active phase document.
-3. [../memory/AI_WORKING_AGREEMENT.md](../memory/AI_WORKING_AGREEMENT.md)
-4. [../memory/project-context.md](../memory/project-context.md)
-5. [../memory/decisions.md](../memory/decisions.md)
-6. [../memory/current-status.md](../memory/current-status.md)
-7. Relevant architecture and ADR documents referenced by the active phase.
+## Required Prompt Elements
+
+Every future implementation prompt should identify:
+
+- The active phase ID and name.
+- The active phase document.
+- Any unusual phase-specific constraints or technical concerns.
+- The instruction to follow [IMPLEMENTATION_PROTOCOL.md](IMPLEMENTATION_PROTOCOL.md).
+
+## Standard Prompt Shape
+
+```text
+You are continuing DocScope implementation.
+
+Active phase: PXX Phase Name.
+Phase document: docs/14-execution/phases/PXX_PHASE_NAME.md.
+
+Follow docs/14-execution/IMPLEMENTATION_PROTOCOL.md.
+Implement only the active phase.
+Do not implement future phases.
+Do not commit, push, merge, or tag unless explicitly authorized.
+
+Additional phase-specific notes:
+- ...
+```
 
 ## Required Behavior
 
-Codex must:
-
-- Implement only the active phase.
-- Refuse unrelated future work.
-- Preserve completed-phase behavior.
-- Report contradictions before changing architecture.
-- Inspect the repository before modifying files.
-- Avoid inventing nonexistent files or commands.
-- Run relevant tests and checks.
-- Report failures honestly.
-- Update required documentation.
-- Produce a completion report.
-- Leave the next phase unimplemented.
-
-## Scope Control
-
-If the user asks for future-phase work during an implementation phase, Codex must state that the request is outside the active phase and offer to record it through change control. Codex must not silently expand the phase.
+Codex must follow [IMPLEMENTATION_PROTOCOL.md](IMPLEMENTATION_PROTOCOL.md), including required reading, repository inspection, phase preconditions, scope control, testing, failure handling, architecture-boundary verification, documentation synchronization, completion reporting, and Git separation.
 
 ## Contradictions
 
-When documents conflict, resolve in this order:
-
-1. Accepted ADRs.
-2. Master implementation plan.
-3. Active phase document.
-4. System architecture and schema docs.
-5. Product and feature docs.
-6. Memory files.
-
-Contradictions that require architecture changes must follow [CHANGE_CONTROL.md](CHANGE_CONTROL.md).
+Instruction precedence is defined in [IMPLEMENTATION_PROTOCOL.md](IMPLEMENTATION_PROTOCOL.md). Contradictions that require architecture, scope, dependency, canonical contract, completed-phase, or public contract changes must follow [CHANGE_CONTROL.md](CHANGE_CONTROL.md).
 
 ## Completion Report
 

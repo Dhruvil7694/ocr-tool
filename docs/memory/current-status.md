@@ -4,7 +4,7 @@ Date: 2026-08-07
 
 Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, and P04 Artifact Storage are complete. P05 Jobs and Outbox is ready.
 
-Current activity: awaiting Git handoff for completed `P04 Artifact Storage`, then begin `P05 Jobs and Outbox`.
+Current activity: P04 Git handoff is complete. The repository is prepared for `P05 Jobs and Outbox`, but P05 implementation has not begun.
 
 Implementation state:
 
@@ -14,7 +14,7 @@ Implementation state:
 - Backend, frontend, feature, UI, development, and project-management docs are defined.
 - Evaluation methodology, benchmark datasets, metrics, ground truth, annotation guidance, synthetic data, regression testing, and leaderboard rules are defined.
 - Independent design review tightened the architecture around trace-first MVP scope, plugin boundaries, artifact lineage, replay semantics, prompt/schema/plugin/metric versioning, dataset versions, ground-truth sets, experiments, and outbox-backed jobs.
-- Execution planning system exists with one master implementation plan, stable phase IDs, phase documents, status model, prompt contract, change control, completion report template, and AI working agreement.
+- Execution planning system exists with one master implementation plan, stable phase IDs, phase documents, permanent implementation protocol, status model, prompt contract, change control, completion report template, and AI working agreement.
 - Memory files exist for future AI-assisted development.
 - P01 foundation implementation completed with API, worker, frontend, migrations, local Docker infrastructure, CI quality workflow, and executable validation commands.
 - P02 core domain implementation completed with framework-independent identifiers, value objects, entities, lifecycle transitions, repository protocols, and import-boundary tests.
