@@ -43,6 +43,14 @@ Creates exportable reports and writes artifacts to object storage.
 
 Separate queues prevent expensive AI or OCR jobs from blocking lightweight validation and reporting jobs.
 
+P05 establishes the initial Celery routing baseline:
+
+- `foundation`: default infrastructure queue.
+- `jobs`: reserved for job lifecycle orchestration messages.
+- `outbox`: reserved for durable outbox dispatch messages.
+
+Celery remains infrastructure-only at P05. Product workers must pass stable serialized identifiers through queues and use application services for state changes; ORM rows and domain objects must not be sent through Celery payloads.
+
 ## Retry Strategy
 
 - Rendering jobs retry only for transient process failures.
@@ -53,6 +61,8 @@ Separate queues prevent expensive AI or OCR jobs from blocking lightweight valid
 - Report jobs retry after artifact-write failures.
 
 Retries must preserve idempotency keys and must never create duplicate runs, metrics, validation results, or reports.
+
+P05 uses at-least-once outbox delivery semantics. If publishing succeeds and the process fails before the dispatched state is recorded, the event may be delivered again. Consumers must handle duplicate event IDs idempotently; DocScope does not claim exactly-once delivery.
 
 ## Replay Jobs
 

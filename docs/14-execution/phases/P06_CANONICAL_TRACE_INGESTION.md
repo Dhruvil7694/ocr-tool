@@ -5,7 +5,7 @@
 - Phase ID: P06.
 - Phase name: Canonical Trace Ingestion.
 - Milestone: M4 Trace Observability.
-- Status: PLANNED.
+- Status: READY.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P02, P03, P04, P05.
 - Risk level: Critical.

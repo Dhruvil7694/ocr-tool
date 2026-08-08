@@ -1,10 +1,10 @@
 # Current Status
 
-Date: 2026-08-07
+Date: 2026-08-08
 
-Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, and P04 Artifact Storage are complete. P05 Jobs and Outbox is ready.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, and P05 Jobs and Outbox are complete. P06 Canonical Trace Ingestion is ready and unimplemented.
 
-Current activity: P04 Git handoff is complete. The repository is prepared for `P05 Jobs and Outbox`, but P05 implementation has not begun.
+Current activity: begin only `P06 Canonical Trace Ingestion` after reading the P06 phase document and execution protocol.
 
 Implementation state:
 
@@ -20,15 +20,20 @@ Implementation state:
 - P02 core domain implementation completed with framework-independent identifiers, value objects, entities, lifecycle transitions, repository protocols, and import-boundary tests.
 - P03 database and migrations completed with 41 documented persistence tables, tenant/project indexes, relational artifact lineage, version tables, jobs/outbox/audit structures, explicit P02 domain mapping helpers, and a frozen Alembic migration snapshot.
 - P04 artifact storage completed with application-facing storage contracts, S3-compatible object storage adapter, deterministic tenant-scoped key policy, artifact catalog and lineage persistence, signed read authorization boundary, checksum validation, MinIO integration tests, and storage configuration defaults.
+- P05 jobs and outbox completed with SQL-backed idempotent jobs, bounded retries, stale-running recovery, PostgreSQL `FOR UPDATE SKIP LOCKED` claiming, transactional outbox persistence, bounded dispatch failure handling, and Celery/Redis queue routing.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
+Current blocker:
+
+- No active blocker. The previous P05 blocker was resolved on 2026-08-08: Docker Desktop's Linux engine is reachable, Compose shows the DocScope Postgres service healthy on `localhost:15432`, Alembic reports `20260807_0002 (head)`, PostgreSQL-backed locking tests ran with no skips, and the full P05 validation matrix passed.
+
 Active phase pointer:
 
-- Current phase ID: P05.
-- Current phase name: Jobs and Outbox.
+- Current phase ID: P06.
+- Current phase name: Canonical Trace Ingestion.
 - Current phase status: READY.
-- Active phase document: `docs/14-execution/phases/P05_JOBS_AND_OUTBOX.md`.
+- Active phase document: `docs/14-execution/phases/P06_CANONICAL_TRACE_INGESTION.md`.
 
 P04 completion evidence:
 
@@ -49,14 +54,6 @@ P03 completion evidence:
 - Backend tests passed: 54 passed, 1 existing Starlette/FastAPI TestClient warning.
 - Ruff format, ruff lint, mypy, persistence tests, Alembic heads/history/current, migration upgrade, downgrade, and re-upgrade passed.
 
-P02 start evidence:
-
-- Current branch is `feature/p02-core-domain`.
-- Working tree was clean before P02 status transition.
-- P01 baseline commit is `ef20d67718d8c3e656fcb0db1e9b8f95f6e20fcd`.
-- `main`, `origin/main`, and tag `p01-foundation` point to the frozen P01 baseline.
-- P03 remains `PLANNED`.
-
 P02 completion evidence:
 
 - Domain package lives in `apps/api/docscope_domain`.
@@ -64,7 +61,6 @@ P02 completion evidence:
 - Domain tests passed: 31 passed.
 - Full backend tests passed: 38 passed.
 - Ruff format, ruff lint, and mypy passed.
-- P03 is ready because its only dependency, P02, is complete.
 
 P01 pre-implementation review:
 

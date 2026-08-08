@@ -173,9 +173,13 @@ def test_job_state_machine_and_attempt_invariants() -> None:
     )
 
     running = job.transition_to(JobStatus.RUNNING, NOW + timedelta(minutes=1))
-    failed = running.transition_to(JobStatus.FAILED, NOW + timedelta(minutes=2))
+    retryable = running.transition_to(JobStatus.QUEUED, NOW + timedelta(minutes=2))
+    running_again = retryable.transition_to(JobStatus.RUNNING, NOW + timedelta(minutes=3))
+    failed = running_again.transition_to(JobStatus.FAILED, NOW + timedelta(minutes=4))
 
-    assert failed.completed_at == NOW + timedelta(minutes=2)
+    assert retryable.started_at is None
+    assert retryable.completed_at is None
+    assert failed.completed_at == NOW + timedelta(minutes=4)
     with pytest.raises(InvalidStateTransition):
         failed.transition_to(JobStatus.RUNNING, NOW + timedelta(minutes=3))
 

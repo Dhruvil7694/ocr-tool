@@ -5,7 +5,7 @@
 - Phase ID: P05.
 - Phase name: Jobs and Outbox.
 - Milestone: M3 Core Platform and Persistence.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P03, P04.
 - Risk level: High.
@@ -132,6 +132,12 @@ Failed queue configuration can be reverted without data loss before product jobs
 - Duplicate side effects: mitigate through idempotency tests.
 - Worker coupling to domain internals: mitigate through application services.
 - Event loss: mitigate with outbox persistence.
+
+## Completion Evidence
+
+Completed on 2026-08-08. Docker Desktop's Linux engine is reachable, the DocScope Postgres endpoint `localhost:15432` is healthy, and Alembic reports `20260807_0002 (head)`.
+
+PostgreSQL-backed P05 integration tests ran with no skips. They validate idempotent job creation, `FOR UPDATE SKIP LOCKED` job and outbox claiming, other eligible-row claiming, rollback recovery, stale-running job recovery, transactional outbox rollback/commit visibility, dispatch success marking, bounded retry, and terminal failure behavior.
 
 ## Documentation Updates Required
 

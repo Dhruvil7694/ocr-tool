@@ -250,4 +250,6 @@ class Job:
         ensure_transition(self.status, status)
         if status is JobStatus.RUNNING:
             return replace(self, status=status, started_at=occurred_at)
+        if status is JobStatus.QUEUED:
+            return replace(self, status=status, started_at=None, completed_at=None)
         return replace(self, status=status, completed_at=occurred_at)

@@ -4,20 +4,21 @@
 
 - Project name: DocScope.
 - Architecture version: ADR-0001 through ADR-0003 accepted; trace-first MVP with captured-artifact replay.
-- Documentation version: 0.0.9 P04 completion baseline.
-- Current milestone: M3 Core Platform and Persistence.
-- Current phase ID: P05.
-- Current phase name: Jobs and Outbox.
+- Documentation version: 0.0.10 P05 completion baseline.
+- Current milestone: M4 Trace Observability.
+- Current phase ID: P06.
+- Current phase name: Canonical Trace Ingestion.
 - Current phase status: READY.
-- Active branch: feature/p05-jobs-and-outbox; P04 implementation is frozen and P05 is the active prepared branch.
+- Active branch: feature/p05-jobs-and-outbox; P05 implementation is complete and uncommitted, and P06 is ready but unimplemented.
 - Last updated timestamp policy: update this file with the local date whenever phase status, blocker state, dependency state, or completion evidence changes.
-- Overall implementation progress: 30.36 percent implementation complete; P01, P02, P03, and P04 contribute 34 of 112 planned implementation points.
-- Current blocker summary: no blocker recorded.
+- Overall implementation progress: 37.50 percent implementation complete; P01, P02, P03, P04, and P05 contribute 42 of 112 planned implementation points.
+- Current blocker summary: No active blocker. The previous P05 PostgreSQL/Docker blocker was resolved on 2026-08-08; PostgreSQL-backed locking tests and the full P05 validation matrix passed.
 - Pre-implementation inspection: workspace root contained only `docs`; no application implementation existed outside documentation; P01 was the only `READY` phase before implementation.
 - P01 completion evidence: backend, frontend, migration, worker, Docker Compose, Docker image build, health, and readiness validation passed on 2026-08-06. See [reports/P01_COMPLETION_REPORT.md](reports/P01_COMPLETION_REPORT.md).
 - P02 completion evidence: domain invariants, lifecycle transitions, repository protocols, and import-boundary checks passed on 2026-08-07. See [reports/P02_COMPLETION_REPORT.md](reports/P02_COMPLETION_REPORT.md).
 - P03 completion evidence: 41 documented persistence tables, indexes, constraints, mapping helpers, frozen migration snapshot, migration downgrade/re-upgrade, fresh-base upgrade, and backend validation passed on 2026-08-07. See [reports/P03_COMPLETION_REPORT.md](reports/P03_COMPLETION_REPORT.md).
 - P04 completion evidence: S3-compatible artifact storage, deterministic object keys, signed access boundary, artifact catalog and lineage persistence, MinIO round-trip, and backend validation passed on 2026-08-07. See [reports/P04_COMPLETION_REPORT.md](reports/P04_COMPLETION_REPORT.md).
+- P05 completion evidence: idempotent SQL-backed jobs, retry and stale-running recovery, PostgreSQL `FOR UPDATE SKIP LOCKED` claiming, transactional outbox persistence, bounded dispatch failure handling, Redis/Celery queue routing, and backend validation passed on 2026-08-08. See [reports/P05_COMPLETION_REPORT.md](reports/P05_COMPLETION_REPORT.md).
 - Milestone numbering note: M1 is Documentation and Product Foundation from [../09-project-management/milestones.md](../09-project-management/milestones.md). Implementation execution begins at M2 intentionally.
 
 ## Product Principles
@@ -105,8 +106,8 @@ The requested `P08_EVALUATION_ENGINE` phase would conflict with existing archite
 | P02 | Core Domain | M3 | COMPLETE | P01 | Domain contracts and Clean Architecture boundaries | High | L | [P02_CORE_DOMAIN.md](phases/P02_CORE_DOMAIN.md) |
 | P03 | Database and Migrations | M3 | COMPLETE | P02 | Postgres schema and Alembic migration baseline | High | XL | [P03_DATABASE_AND_MIGRATIONS.md](phases/P03_DATABASE_AND_MIGRATIONS.md) |
 | P04 | Artifact Storage | M3 | COMPLETE | P03 | Artifact catalog, storage abstraction, lineage primitives | High | L | [P04_ARTIFACT_STORAGE.md](phases/P04_ARTIFACT_STORAGE.md) |
-| P05 | Jobs and Outbox | M3 | READY | P03, P04 | Celery job model, Redis queue wiring, durable outbox | High | L | [P05_JOBS_AND_OUTBOX.md](phases/P05_JOBS_AND_OUTBOX.md) |
-| P06 | Canonical Trace Ingestion | M4 | PLANNED | P02, P03, P04, P05 | Canonical trace API, idempotency, normalization | Critical | XL | [P06_CANONICAL_TRACE_INGESTION.md](phases/P06_CANONICAL_TRACE_INGESTION.md) |
+| P05 | Jobs and Outbox | M3 | COMPLETE | P03, P04 | Celery job model, Redis queue wiring, durable outbox | High | L | [P05_JOBS_AND_OUTBOX.md](phases/P05_JOBS_AND_OUTBOX.md) |
+| P06 | Canonical Trace Ingestion | M4 | READY | P02, P03, P04, P05 | Canonical trace API, idempotency, normalization | Critical | XL | [P06_CANONICAL_TRACE_INGESTION.md](phases/P06_CANONICAL_TRACE_INGESTION.md) |
 | P07 | Trace and Artifact Explorer | M4 | PLANNED | P06 | Viewer surfaces for runs, fields, boxes, tables, lineage | High | L | [P07_TRACE_AND_ARTIFACT_EXPLORER.md](phases/P07_TRACE_AND_ARTIFACT_EXPLORER.md) |
 | P08 | Evaluation Foundation and Validator DSL | M5 | PLANNED | P06 | Deterministic validators, metric definitions, validation results | High | L | [P08_EVALUATION_ENGINE.md](phases/P08_EVALUATION_ENGINE.md) |
 | P09 | Datasets and Ground Truth | M5 | PLANNED | P03, P08 | Dataset versions, ground-truth sets, annotation contracts | High | L | [P09_DATASETS_AND_GROUND_TRUTH.md](phases/P09_DATASETS_AND_GROUND_TRUTH.md) |
@@ -154,9 +155,9 @@ Total planned implementation weight: 112 points. A phase contributes weight only
 
 ## Current Execution Pointer
 
-- Exact current phase: P05 Jobs and Outbox.
-- Exact next action: begin P05 only after reading [phases/P05_JOBS_AND_OUTBOX.md](phases/P05_JOBS_AND_OUTBOX.md), [IMPLEMENTATION_PROTOCOL.md](IMPLEMENTATION_PROTOCOL.md), [PROMPT_CONTRACT.md](PROMPT_CONTRACT.md), and [../memory/AI_WORKING_AGREEMENT.md](../memory/AI_WORKING_AGREEMENT.md).
-- Exact phase document Codex must read: [phases/P05_JOBS_AND_OUTBOX.md](phases/P05_JOBS_AND_OUTBOX.md).
+- Exact current phase: P06 Canonical Trace Ingestion.
+- Exact next action: implement only P06 Canonical Trace Ingestion after reading the P06 phase document and required execution protocol docs.
+- Exact phase document Codex must read: [phases/P06_CANONICAL_TRACE_INGESTION.md](phases/P06_CANONICAL_TRACE_INGESTION.md).
 - Files that must be updated when work completes:
   - [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md)
   - [../memory/current-status.md](../memory/current-status.md)
