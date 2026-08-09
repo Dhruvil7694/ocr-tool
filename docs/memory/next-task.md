@@ -4,13 +4,13 @@ Implement the next approved implementation phase defined by the master implement
 
 Active phase:
 
-- Phase ID: P11.
-- Phase name: Replay and Regression.
+- Phase ID: P12.
+- Phase name: AI Failure Analysis.
 - Phase status: READY.
-- Phase document: `docs/14-execution/phases/P11_REPLAY_AND_REGRESSION.md`.
+- Phase document: `docs/14-execution/phases/P12_AI_FAILURE_ANALYSIS.md`.
 
 Required first action:
 
-When P11 implementation is explicitly requested, read the P11 phase document and required execution protocol docs, then implement only replay and regression capabilities.
+When P12 implementation is explicitly requested, read the P12 phase document and required execution protocol docs, then implement only AI failure-analysis capabilities.
 
-Do not implement P12 or any later phase during P11.
+Do not implement P13 or any later phase during P12.

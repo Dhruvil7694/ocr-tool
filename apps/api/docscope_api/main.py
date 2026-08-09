@@ -7,11 +7,13 @@ from docscope_api.api.datasets import build_dataset_router
 from docscope_api.api.evaluation import build_evaluation_router
 from docscope_api.api.experiments import build_experiment_router
 from docscope_api.api.explorer import build_explorer_router
+from docscope_api.api.replay import build_replay_router
 from docscope_api.api.traces import build_trace_router
 from docscope_api.application.datasets import DatasetService
 from docscope_api.application.evaluation import ValidationExecutionService
 from docscope_api.application.experiments import ExperimentService
 from docscope_api.application.explorer import TraceExplorerService
+from docscope_api.application.replay import ReplayService
 from docscope_api.application.traces import TraceIngestionService
 from docscope_api.config import Settings, get_settings
 from docscope_api.logging import configure_logging
@@ -26,6 +28,7 @@ def create_app(
     evaluation_service_factory: Callable[[], ValidationExecutionService] | None = None,
     dataset_service_factory: Callable[[], DatasetService] | None = None,
     experiment_service_factory: Callable[[], ExperimentService] | None = None,
+    replay_service_factory: Callable[[], ReplayService] | None = None,
 ) -> FastAPI:
     resolved_settings = settings or get_settings()
     configure_logging(resolved_settings.log_level)
@@ -74,6 +77,9 @@ def create_app(
     )
     app.include_router(
         build_experiment_router(resolved_settings, service_factory=experiment_service_factory)
+    )
+    app.include_router(
+        build_replay_router(resolved_settings, service_factory=replay_service_factory)
     )
 
     return app

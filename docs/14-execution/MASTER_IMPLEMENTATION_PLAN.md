@@ -4,14 +4,14 @@
 
 - Project name: DocScope.
 - Architecture version: ADR-0001 through ADR-0003 accepted; trace-first MVP with captured-artifact replay.
-- Documentation version: 0.0.15 P10 completion baseline.
+- Documentation version: 0.0.16 P11 completion baseline.
 - Current milestone: M5 Evaluation and Benchmarking.
-- Current phase ID: P11.
-- Current phase name: Replay and Regression.
+- Current phase ID: P12.
+- Current phase name: AI Failure Analysis.
 - Current phase status: READY.
-- Active branch: feature/p11-replay-and-regression; P10 implementation is complete and P11 is ready. Do not transition P11 to `IN_PROGRESS` until explicitly instructed.
+- Active branch: feature/p12-ai-failure-analysis; P11 Replay and Regression is complete and P12 is ready. Do not implement P12 until explicitly instructed.
 - Last updated timestamp policy: update this file with the local date whenever phase status, blocker state, dependency state, or completion evidence changes.
-- Overall implementation progress: 77.68 percent implementation complete; P01 through P10 contribute 87 of 112 planned implementation points.
+- Overall implementation progress: 89.29 percent implementation complete; P01 through P11 contribute 100 of 112 planned implementation points.
 - Current blocker summary: No active blocker.
 - Pre-implementation inspection: workspace root contained only `docs`; no application implementation existed outside documentation; P01 was the only `READY` phase before implementation.
 - P01 completion evidence: backend, frontend, migration, worker, Docker Compose, Docker image build, health, and readiness validation passed on 2026-08-06. See [reports/P01_COMPLETION_REPORT.md](reports/P01_COMPLETION_REPORT.md).
@@ -24,6 +24,7 @@
 - P08 completion evidence: deterministic validator DSL, seven built-in validators, project-scoped validation APIs, validation result persistence, metric-definition seed/lookup, run-level metric persistence, and backend validation passed on 2026-08-09. See [reports/P08_COMPLETION_REPORT.md](reports/P08_COMPLETION_REPORT.md).
 - P09 completion evidence: logical datasets, atomic frozen dataset versions, deterministic membership hashes, draft and locked ground-truth sets, record import/upsert validation, coverage computation, P09 API endpoints, and backend validation passed on 2026-08-09. See [reports/P09_COMPLETION_REPORT.md](reports/P09_COMPLETION_REPORT.md).
 - P10 completion evidence: experiment service/API, deterministic evaluation-run shell creation, exact version compatibility checks, aggregate metric comparison API, frontend experiment comparison route, and backend/frontend validation passed on 2026-08-09. See [reports/P10_COMPLETION_REPORT.md](reports/P10_COMPLETION_REPORT.md).
+- P11 completion evidence: exact captured-artifact replay, replay completeness reporting, deterministic metric recomputation, metric-aware regression policy evaluation, leaderboard eligibility API, project-scoped SQL persistence using existing evaluation tables, and backend validation passed on 2026-08-09. See [reports/P11_COMPLETION_REPORT.md](reports/P11_COMPLETION_REPORT.md).
 - Milestone numbering note: M1 is Documentation and Product Foundation from [../09-project-management/milestones.md](../09-project-management/milestones.md). Implementation execution begins at M2 intentionally.
 
 ## Product Principles
@@ -117,8 +118,8 @@ The requested `P08_EVALUATION_ENGINE` phase would conflict with existing archite
 | P08 | Evaluation Foundation and Validator DSL | M5 | COMPLETE | P06 | Deterministic validators, metric definitions, validation results | High | L | [P08_EVALUATION_ENGINE.md](phases/P08_EVALUATION_ENGINE.md) |
 | P09 | Datasets and Ground Truth | M5 | COMPLETE | P03, P08 | Dataset versions, ground-truth sets, annotation contracts | High | L | [P09_DATASETS_AND_GROUND_TRUTH.md](phases/P09_DATASETS_AND_GROUND_TRUTH.md) |
 | P10 | Experiments and Comparison | M5 | COMPLETE | P07, P08, P09 | Experiments and pipeline comparison workflow | High | L | [P10_EXPERIMENTS_AND_COMPARISON.md](phases/P10_EXPERIMENTS_AND_COMPARISON.md) |
-| P11 | Replay and Regression | M5 | READY | P10 | Evaluation replay, regression gates, leaderboard basis | Critical | XL | [P11_REPLAY_AND_REGRESSION.md](phases/P11_REPLAY_AND_REGRESSION.md) |
-| P12 | AI Failure Analysis | M6 | PLANNED | P07, P11 | Evidence-cited AI analysis with insufficient-evidence behavior | High | L | [P12_AI_FAILURE_ANALYSIS.md](phases/P12_AI_FAILURE_ANALYSIS.md) |
+| P11 | Replay and Regression | M5 | COMPLETE | P10 | Evaluation replay, regression gates, leaderboard basis | Critical | XL | [P11_REPLAY_AND_REGRESSION.md](phases/P11_REPLAY_AND_REGRESSION.md) |
+| P12 | AI Failure Analysis | M6 | READY | P07, P11 | Evidence-cited AI analysis with insufficient-evidence behavior | High | L | [P12_AI_FAILURE_ANALYSIS.md](phases/P12_AI_FAILURE_ANALYSIS.md) |
 | P13 | Production Hardening | M6 | PLANNED | P11, P12 | Security, observability, deployment, retention hardening | Critical | XL | [P13_PRODUCTION_HARDENING.md](phases/P13_PRODUCTION_HARDENING.md) |
 
 ## Dependency Graph
@@ -160,9 +161,9 @@ Total planned implementation weight: 112 points. A phase contributes weight only
 
 ## Current Execution Pointer
 
-- Exact current phase: P11 Replay and Regression.
-- Exact next action: implement only P11 Replay and Regression when explicitly instructed after reading the P11 phase document and required execution protocol docs.
-- Exact phase document Codex must read: [phases/P11_REPLAY_AND_REGRESSION.md](phases/P11_REPLAY_AND_REGRESSION.md).
+- Exact current phase: P12 AI Failure Analysis.
+- Exact next action: implement only P12 AI Failure Analysis when explicitly instructed after reading the P12 phase document and required execution protocol docs.
+- Exact phase document Codex must read: [phases/P12_AI_FAILURE_ANALYSIS.md](phases/P12_AI_FAILURE_ANALYSIS.md).
 - Files that must be updated when work completes:
   - [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md)
   - [../memory/current-status.md](../memory/current-status.md)

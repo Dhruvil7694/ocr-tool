@@ -14,6 +14,8 @@ Recommended initial gates:
 - Cost per successful document must not increase more than configured threshold.
 - Latency p95 must remain within configured threshold.
 
+P11 implements deterministic regression policy evaluation, not automatic release blocking. A regression request must provide explicit policy rules with metric name, optional metric-definition ID, tolerance, severity, and metric direction or a metric definition whose configuration declares directionality. DocScope must return `not_evaluated` instead of guessing whether higher or lower values are better.
+
 ## Severity
 
 - Critical: release blocked.
@@ -24,6 +26,8 @@ Recommended initial gates:
 ## Comparison Baseline
 
 Every evaluation compares a candidate pipeline version against a named baseline version on the same frozen dataset version, locked ground-truth set, and metric-definition version set.
+
+P11 regression comparison reuses the P10 compatibility result first. If runs differ in dataset version, ground-truth set, metric-definition version set, metric configuration, terminal status, or aggregate metric availability, the regression result is `not_comparable` and no regression delta is treated as actionable.
 
 ## Failure Investigation
 

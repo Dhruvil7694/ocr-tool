@@ -15,6 +15,8 @@ A result is leaderboard-eligible only when:
 - Pipeline version is immutable.
 - Evaluation completed without critical infrastructure errors.
 
+P11 exposes leaderboard eligibility data through `GET /api/v1/projects/{projectId}/leaderboard`. The endpoint lists succeeded evaluation runs with pipeline versions, dataset version, ground-truth set, metric-definition IDs, aggregate metrics, replay completeness when applicable, an `eligible` boolean, and explicit ineligibility reasons. P11 does not implement composite-score ranking, archiving, or governance workflows.
+
 ## Ranking Modes
 
 - Overall quality score.

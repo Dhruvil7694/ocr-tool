@@ -137,9 +137,9 @@ P10 comparison responses never declare a universal winner or enforce a gate. The
 
 - `GET /api/v1/projects/{projectId}/evaluations`: list evaluations.
 - `GET /api/v1/evaluations/{evaluationRunId}`: evaluation detail.
-- `GET /api/v1/evaluations/{evaluationRunId}/items`: document-level results. Planned for P11.
-- `GET /api/v1/evaluations/{evaluationRunId}/metrics`: metrics. Metrics are persisted by P08/P10 storage paths; this dedicated endpoint remains planned.
-- `GET /api/v1/projects/{projectId}/leaderboard`: benchmark leaderboard. Planned for P11.
+- `GET /api/v1/evaluations/{evaluationRunId}/items?project_id={projectId}`: document-level evaluation or replay item results.
+- `GET /api/v1/evaluations/{evaluationRunId}/metrics?project_id={projectId}`: aggregate evaluation metrics.
+- `GET /api/v1/projects/{projectId}/leaderboard`: leaderboard eligibility rows for succeeded evaluation runs.
 
 ### Comments and Reports
 
@@ -157,8 +157,12 @@ P10 comparison responses never declare a universal winner or enforce a gate. The
 ### Replay
 
 - `GET /api/v1/projects/{projectId}/runs/{runId}`: reconstruct run view from retained artifacts.
-- `POST /api/v1/evaluations/{evaluationRunId}/replay`: recompute metrics from locked versions and retained artifacts.
+- `GET /api/v1/evaluations/{evaluationRunId}/replay-eligibility?project_id={projectId}`: validate replay completeness for retained source evidence.
+- `POST /api/v1/evaluations/{evaluationRunId}/replay?project_id={projectId}`: create an exact captured-artifact replay and recompute metrics from locked versions and retained artifacts.
+- `POST /api/v1/projects/{projectId}/regression-comparisons`: compare two compatible evaluation runs with an explicit metric-aware regression policy.
 - `GET /api/v1/projects/{projectId}/artifacts/{artifactId}/lineage`: parent and child artifact lineage.
+
+P11 replay is synchronous and exact-only. It never calls OCR, VLM, or LLM providers. Replays use deterministic `replay_key` identity for idempotency; repeating the same key and manifest returns the existing replay run, while manifest drift returns `409 CONFLICT`. Regression comparison reuses P10 compatibility before applying policy rules and returns `not_evaluated` rather than guessing metric directionality.
 
 ## Idempotency
 

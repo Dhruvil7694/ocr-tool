@@ -5,7 +5,7 @@
 - Phase ID: P11.
 - Phase name: Replay and Regression.
 - Milestone: M5 Evaluation and Benchmarking.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P10.
 - Risk level: Critical.

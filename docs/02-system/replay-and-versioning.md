@@ -49,6 +49,10 @@ Reconstructs the document viewer from stored artifacts, fields, boxes, tables, c
 
 Recomputes metrics from frozen dataset version, locked ground-truth set, selected run artifacts, validator versions, and metric definitions.
 
+The P11 implementation supports exact evaluation replay only. It resolves the source evaluation manifest, source evaluation items, retained raw and normalized trace artifacts, validator IDs and recorded validator versions, metric-definition IDs, dataset version, ground-truth set, and pipeline-version IDs by immutable identity. Missing or invalid required artifact references produce `partially_replayable`; missing evaluation items or validator evidence produce `insufficient_evidence`; missing manifests, locked/frozen inputs, metric definitions, pipeline versions, or validator-version matches produce `not_replayable`.
+
+Replay results are stored as evaluation runs with replay metadata in the immutable run manifest, replayed document items in `evaluation_items`, and recomputed aggregate metrics in `metrics`. P11 does not create a parallel replay table and does not duplicate retained artifacts.
+
 ### Provider Rerun
 
 Runs a provider again using stored configuration. This creates a new run and is never treated as replay.
