@@ -4,13 +4,13 @@ Implement the next approved implementation phase defined by the master implement
 
 Active phase:
 
-- Phase ID: P12.
-- Phase name: AI Failure Analysis.
+- Phase ID: P13.
+- Phase name: Production Hardening.
 - Phase status: READY.
-- Phase document: `docs/14-execution/phases/P12_AI_FAILURE_ANALYSIS.md`.
+- Phase document: `docs/14-execution/phases/P13_PRODUCTION_HARDENING.md`.
 
 Required first action:
 
-When P12 implementation is explicitly requested, read the P12 phase document and required execution protocol docs, then implement only AI failure-analysis capabilities.
+When P13 implementation is explicitly requested, read the P13 phase document and required execution protocol docs, then implement only production-hardening capabilities.
 
-Do not implement P13 or any later phase during P12.
+Do not implement any later phase during P13.

@@ -66,6 +66,8 @@ Provider credentials are stored in a secret manager, never in project settings t
 
 Prompt inputs and model outputs are sensitive artifacts. They follow the same access-control, retention, redaction, and audit requirements as source documents.
 
+P12 enforces project scope before evidence collection, builds bounded evidence packs, keeps document/OCR content as delimited untrusted evidence, rejects provider citations to unknown evidence refs by storing a failed non-grounded analysis, and returns `insufficient_evidence` when retained artifacts cannot support a diagnosis. P12 does not configure a real external provider or secret path; production provider enablement is part of hardening.
+
 ## Audit Requirements
 
 Audit logs must record login events, API key use, uploads, trace ingestion, report exports, validator changes, business-rule changes, role changes, data deletion, and AI-debugger executions.

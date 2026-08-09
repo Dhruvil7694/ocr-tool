@@ -3,12 +3,14 @@ from collections.abc import Callable
 from fastapi import FastAPI, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 
+from docscope_api.api.ai_analysis import build_ai_analysis_router
 from docscope_api.api.datasets import build_dataset_router
 from docscope_api.api.evaluation import build_evaluation_router
 from docscope_api.api.experiments import build_experiment_router
 from docscope_api.api.explorer import build_explorer_router
 from docscope_api.api.replay import build_replay_router
 from docscope_api.api.traces import build_trace_router
+from docscope_api.application.ai_analysis import AiFailureAnalysisService
 from docscope_api.application.datasets import DatasetService
 from docscope_api.application.evaluation import ValidationExecutionService
 from docscope_api.application.experiments import ExperimentService
@@ -29,6 +31,7 @@ def create_app(
     dataset_service_factory: Callable[[], DatasetService] | None = None,
     experiment_service_factory: Callable[[], ExperimentService] | None = None,
     replay_service_factory: Callable[[], ReplayService] | None = None,
+    ai_analysis_service_factory: Callable[[], AiFailureAnalysisService] | None = None,
 ) -> FastAPI:
     resolved_settings = settings or get_settings()
     configure_logging(resolved_settings.log_level)
@@ -80,6 +83,9 @@ def create_app(
     )
     app.include_router(
         build_replay_router(resolved_settings, service_factory=replay_service_factory)
+    )
+    app.include_router(
+        build_ai_analysis_router(resolved_settings, service_factory=ai_analysis_service_factory)
     )
 
     return app

@@ -150,9 +150,13 @@ P10 comparison responses never declare a universal winner or enforce a gate. The
 
 ### AI Debugger
 
-- `POST /api/v1/runs/{runId}/ai-analyses`: create AI analysis.
-- `GET /api/v1/runs/{runId}/ai-analyses`: list AI analyses.
-- `GET /api/v1/ai-analyses/{analysisId}`: analysis detail with citations.
+- `POST /api/v1/runs/{runId}/ai-analyses?project_id={projectId}`: create AI analysis. Requires `Idempotency-Key`.
+- `GET /api/v1/runs/{runId}/ai-analyses?project_id={projectId}`: list AI analyses.
+- `GET /api/v1/ai-analyses/{analysisId}?project_id={projectId}`: analysis detail with citations.
+
+P12 AI analysis creation accepts `analysis_type`, optional `validation_result_id`, `created_by_user_id`, and optional `user_request`. Supported analysis types are `trace_failure`, `validation_failure`, and `regression_failure`; P12 persistence is run-scoped and validation-result-scoped. Responses include structured `status`, `observed_facts`, `likely_causes`, categorical `confidence`, `evidence_refs`, `recommended_investigations`, `recommended_fixes`, `limitations`, provider/model metadata, prompt version, evidence-pack hash, input/output artifact IDs, token usage, cost, and citations.
+
+`insufficient_evidence` is a successful analysis outcome and does not call the provider. Provider outputs that cite nonexistent evidence refs are not accepted as grounded diagnoses; P12 stores a failed analysis result with sanitized failure metadata. AI analysis never mutates ground truth, validation results, metric rows, replay evidence, or experiment history.
 
 ### Replay
 

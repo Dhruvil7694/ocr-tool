@@ -53,6 +53,10 @@ The P11 implementation supports exact evaluation replay only. It resolves the so
 
 Replay results are stored as evaluation runs with replay metadata in the immutable run manifest, replayed document items in `evaluation_items`, and recomputed aggregate metrics in `metrics`. P11 does not create a parallel replay table and does not duplicate retained artifacts.
 
+### AI Analysis Replay
+
+P12 stores each AI failure analysis as an immutable `ai_analyses` row with prompt version, prompt execution, input artifact ID, output artifact ID, evidence-pack hash, model metadata, structured output, citations, token usage, and cost metadata when available. Regenerating an explanation is not exact replay; it creates a new analysis record and prompt execution. Historical AI analyses remain auditable from the stored evidence refs and prompt/version metadata.
+
 ### Provider Rerun
 
 Runs a provider again using stored configuration. This creates a new run and is never treated as replay.

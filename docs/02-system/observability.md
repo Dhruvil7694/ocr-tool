@@ -29,6 +29,7 @@ Track:
 - Document processing duration by page count.
 - OCR provider latency and cost.
 - Evaluation run duration.
+- AI failure-analysis requests, insufficient-evidence outcomes, grounding failures, provider failures, token usage, cost, and latency.
 - Storage growth.
 - User activity by project.
 - Plugin failures by plugin version.

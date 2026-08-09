@@ -2,9 +2,9 @@
 
 Date: 2026-08-09
 
-Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, P08 Evaluation Foundation and Validator DSL, P09 Datasets and Ground Truth, P10 Experiments and Comparison, and P11 Replay and Regression are complete. P12 AI Failure Analysis is ready.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, P08 Evaluation Foundation and Validator DSL, P09 Datasets and Ground Truth, P10 Experiments and Comparison, P11 Replay and Regression, and P12 AI Failure Analysis are complete. P13 Production Hardening is ready.
 
-Current activity: P11 implementation is complete. P12 AI Failure Analysis is ready, but do not implement P12 until explicitly instructed.
+Current activity: P12 implementation is complete. P13 Production Hardening is ready, but do not implement P13 until explicitly instructed.
 
 Implementation state:
 
@@ -27,6 +27,7 @@ Implementation state:
 - P09 datasets and ground truth completed with project-scoped dataset APIs, atomic frozen dataset-version creation, deterministic selection hashes, immutable dataset membership, draft and locked ground-truth set lifecycle, field-level ground-truth import/upsert validation, page/document scope validation, coverage computation, and PostgreSQL-backed persistence.
 - P10 experiments and comparison completed with Clean Architecture experiment service ports, SQL experiment/evaluation-run persistence using existing P03 tables, exact project-scoped version compatibility checks, deterministic idempotent evaluation-run shell manifests, run metric comparison with explicit compatibility issues, field/table evidence diffs through evaluation items, P10 FastAPI endpoints, and frontend `/projects/[projectId]/experiments` comparison route.
 - P11 replay and regression completed with exact captured-artifact replay, replay completeness states, immutable source manifest/version resolution, P04 artifact catalog integrity checks, deterministic P08 validator reuse over retained evidence, aggregate replay metric persistence, P10 compatibility reuse before regression, metric-aware policy evaluation, evaluation item/metric read APIs, leaderboard eligibility rows, and PostgreSQL fixture coverage with zero skips.
+- P12 AI failure analysis completed with a bounded project-scoped evidence-pack builder, provider-neutral AI analysis port, deterministic prompt-version usage, prompt input/output artifact catalog rows, structured observed-vs-inferred analysis payloads, citation validation against known evidence refs, first-class insufficient-evidence behavior, idempotent AI analysis creation, and P12 API endpoints.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
@@ -36,17 +37,27 @@ Current blocker:
 
 Active phase pointer:
 
-- Current phase ID: P12.
-- Current phase name: AI Failure Analysis.
+- Current phase ID: P13.
+- Current phase name: Production Hardening.
 - Current phase status: READY.
-- Active phase document: `docs/14-execution/phases/P12_AI_FAILURE_ANALYSIS.md`.
+- Active phase document: `docs/14-execution/phases/P13_PRODUCTION_HARDENING.md`.
 
 Next phase pointer:
 
-- Next phase ID: P13.
-- Next phase name: Production Hardening.
-- Next phase status: PLANNED.
-- Next phase document: `docs/14-execution/phases/P13_PRODUCTION_HARDENING.md`.
+- Next phase ID: None.
+- Next phase name: None.
+- Next phase status: None.
+- Next phase document: None.
+
+P12 completion evidence:
+
+- Focused P12 AI analysis tests passed: 9 passed, 0 skipped, 1 existing Starlette `python_multipart` deprecation warning.
+- Full backend tests passed: 167 passed, 0 skipped, 1 existing Starlette `python_multipart` deprecation warning.
+- P12/PostgreSQL AI analysis integration and architecture-boundary checks passed: 2 passed, 0 skipped.
+- Ruff lint passed across `apps/api`.
+- P12 touched-file Ruff format check passed. Repository-wide Ruff format check still has pre-existing formatting drift outside P12-touched files from older phases.
+- Full backend mypy passed across `docscope_api` and `docscope_domain`.
+- Alembic heads/current both report `20260809_0003 (head)`; no P12 migration was added.
 
 P11 completion evidence:
 
