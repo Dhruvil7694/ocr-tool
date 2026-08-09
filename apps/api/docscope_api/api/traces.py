@@ -8,7 +8,6 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Header, HTTPException, Response, status
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import create_engine
 
 from docscope_api.application.artifacts import (
     AllowAllArtifactAccess,
@@ -38,6 +37,7 @@ from docscope_api.application.traces import (
 )
 from docscope_api.config import Settings
 from docscope_api.infrastructure.database.artifact_catalog import SqlArtifactCatalog
+from docscope_api.infrastructure.database.engine import create_configured_engine
 from docscope_api.infrastructure.database.traces import SqlTraceIngestionStore
 from docscope_api.infrastructure.storage.keys import DeterministicArtifactKeyPolicy
 from docscope_api.infrastructure.storage.s3 import S3ArtifactStorage
@@ -421,7 +421,7 @@ def _to_error(payload: TraceErrorPayload) -> CanonicalTraceError:
 
 
 def _build_service(settings: Settings) -> TraceIngestionService:
-    engine = create_engine(settings.database_url)
+    engine = create_configured_engine(settings)
     connection = engine.connect()
     transaction = connection.begin()
     try:

@@ -6,7 +6,7 @@ from docscope_api.main import create_app
 
 
 def test_readiness_success(monkeypatch: MonkeyPatch) -> None:
-    monkeypatch.setattr("docscope_api.readiness.check_database", lambda _url: True)
+    monkeypatch.setattr("docscope_api.readiness.check_database", lambda _settings: True)
     monkeypatch.setattr("docscope_api.readiness.check_redis", lambda _url: True)
     monkeypatch.setattr("docscope_api.readiness.check_s3", lambda _settings: True)
 
@@ -18,7 +18,7 @@ def test_readiness_success(monkeypatch: MonkeyPatch) -> None:
 
 
 def test_readiness_failure(monkeypatch: MonkeyPatch) -> None:
-    monkeypatch.setattr("docscope_api.readiness.check_database", lambda _url: False)
+    monkeypatch.setattr("docscope_api.readiness.check_database", lambda _settings: False)
     monkeypatch.setattr("docscope_api.readiness.check_redis", lambda _url: True)
     monkeypatch.setattr("docscope_api.readiness.check_s3", lambda _settings: True)
 

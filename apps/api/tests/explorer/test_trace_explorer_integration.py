@@ -155,6 +155,21 @@ class MemoryStorage:
         )
 
 
+class MemoryAuditRecorder:
+    def __init__(self) -> None:
+        self.records: list[tuple[str, str, str]] = []
+
+    def record_artifact_access(
+        self,
+        scope: ProjectScope,
+        artifact_id: ArtifactId,
+        *,
+        action: str,
+        outcome: str,
+    ) -> None:
+        self.records.append((scope.project_id.value, artifact_id.value, f"{action}:{outcome}"))
+
+
 def _database_available() -> bool:
     try:
         engine = create_engine(get_settings().database_url, connect_args={"connect_timeout": 2})
@@ -413,9 +428,11 @@ def test_explorer_reads_ingested_trace_with_lineage_access_and_pagination() -> N
                 _seed(connection)
                 _ingest(connection, storage, suffix="a", received_at=NOW)
                 _ingest(connection, storage, suffix="b", received_at=NOW + timedelta(seconds=1))
+                audit_recorder = MemoryAuditRecorder()
                 service = TraceExplorerService(
                     store=SqlTraceExplorerStore(connection),
                     artifact_service=_artifact_service(connection, storage),
+                    audit_recorder=audit_recorder,
                 )
 
                 page = service.list_traces(
@@ -467,9 +484,19 @@ def test_explorer_reads_ingested_trace_with_lineage_access_and_pagination() -> N
                 )
                 assert access.mode == "read"
                 assert "storage.example.test" in access.url
+                assert audit_recorder.records[-1] == (
+                    SCOPE.project_id.value,
+                    normalized_artifact.artifact_id,
+                    "artifact.presign_read:allowed",
+                )
 
                 with pytest.raises(TraceExplorerNotFoundError):
                     service.artifact_detail(
+                        OTHER_PROJECT_ID,
+                        ArtifactId(normalized_artifact.artifact_id),
+                    )
+                with pytest.raises(TraceExplorerNotFoundError):
+                    service.artifact_access(
                         OTHER_PROJECT_ID,
                         ArtifactId(normalized_artifact.artifact_id),
                     )

@@ -4,15 +4,16 @@ import boto3
 from botocore.client import Config as BotoConfig
 from botocore.exceptions import BotoCoreError, ClientError
 from redis import Redis
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from docscope_api.config import Settings
+from docscope_api.infrastructure.database.engine import create_configured_engine
 
 
-def check_database(database_url: str) -> bool:
+def check_database(settings: Settings) -> bool:
     try:
-        engine = create_engine(database_url, pool_pre_ping=True)
+        engine = create_configured_engine(settings)
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
         engine.dispose()
@@ -50,8 +51,15 @@ def check_s3(settings: Settings) -> bool:
 
 
 def check_readiness(settings: Settings) -> Mapping[str, bool]:
+    ai_provider = (
+        bool(settings.ai_external_provider_enabled and settings.ai_provider_api_key)
+        if settings.ai_provider_required_for_readiness
+        else True
+    )
     return {
-        "database": check_database(settings.database_url),
+        "configuration": True,
+        "database": check_database(settings),
         "redis": check_redis(settings.redis_url),
         "object_storage": check_s3(settings),
+        "ai_provider": ai_provider,
     }

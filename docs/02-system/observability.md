@@ -39,6 +39,8 @@ Track:
 
 Logs must be structured and include correlation ids. Sensitive document content should be omitted unless an explicit secure debug mode is enabled for a controlled environment.
 
+P13 implements JSON application logs with request correlation ids. Each API request returns `X-Request-ID`, and the same id is included in structured request-completion logs and unhandled-exception logs. Log labels must remain low-cardinality and safe: project/run/artifact ids are allowed where needed; raw document text, prompt bodies, storage credentials, provider payloads, and SQL text are not.
+
 ## Alerts
 
 Initial alerts:
@@ -53,6 +55,21 @@ Initial alerts:
 - AI provider cost or latency spike.
 - Signed URL generation errors.
 - Dead-letter queue growth.
+
+## P13 Runtime Signals
+
+Initial production-hardening telemetry definitions:
+
+- `api.request.count` by method, route family, status class, and environment.
+- `api.request.duration_ms` by method, route family, status class, and environment.
+- `api.request.rejected.count` for body-limit and rate-limit rejections.
+- `artifact.presign.count` by outcome and environment.
+- `replay.completeness.count` by replay completeness status.
+- `queue.depth` and `queue.oldest_age_seconds` by queue.
+- `worker.task.failed.count` and `worker.task.retry.count` by task family.
+- `ai.analysis.count` by status: completed, insufficient evidence, failed.
+
+The current code emits structured logs and correlation ids. Metrics export and dashboards are defined here for deployment wiring; they are not claimed as a hosted monitoring deployment until an observability backend is configured.
 
 ## Product Metrics
 

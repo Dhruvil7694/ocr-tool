@@ -177,6 +177,54 @@ def test_missing_retained_artifact_is_partial_and_not_substituted() -> None:
         engine.dispose()
 
 
+def test_expired_retained_artifact_is_partial_and_not_replayed() -> None:
+    engine = create_engine(get_settings().database_url)
+    try:
+        with engine.connect() as connection:
+            transaction = connection.begin()
+            try:
+                _seed(connection)
+                connection.execute(
+                    artifacts.update()
+                    .where(artifacts.c.id == RAW_ARTIFACT_ID)
+                    .values(retention_expires_at=datetime(2000, 1, 1, tzinfo=UTC))
+                )
+                service = _service(connection)
+
+                eligibility = service.check_replay_eligibility(
+                    ProjectId(PROJECT_ID),
+                    SOURCE_EVALUATION_ID,
+                )
+                replay = service.create_replay(
+                    ReplayCreateCommand(
+                        project_id=ProjectId(PROJECT_ID),
+                        source_evaluation_run_id=SOURCE_EVALUATION_ID,
+                        replay_key="expired",
+                        created_by_user_id=UserId(USER_ID),
+                    ),
+                    now=NOW,
+                )
+
+                assert eligibility.status == "partially_replayable"
+                assert any(
+                    issue.code == "artifact_retention_expired" for issue in eligibility.issues
+                )
+                assert replay.item_results[0].status == "skipped"
+                assert replay.replay_evaluation_run.metric_config["completeness"]["status"] == (
+                    "partially_replayable"
+                )
+                raw_ref = next(
+                    ref
+                    for ref in replay.completeness.artifact_refs
+                    if ref["artifact_id"] == RAW_ARTIFACT_ID
+                )
+                assert raw_ref["retained"] is False
+            finally:
+                transaction.rollback()
+    finally:
+        engine.dispose()
+
+
 def test_missing_metric_definition_blocks_exact_replay() -> None:
     engine = create_engine(get_settings().database_url)
     try:

@@ -10,7 +10,6 @@ from typing import Any, cast
 from fastapi import APIRouter, HTTPException, Query, Response, status
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import create_engine
 
 from docscope_api.application.experiments import (
     EvaluationRunCreateCommand,
@@ -27,6 +26,7 @@ from docscope_api.application.experiments import (
     RunComparisonView,
 )
 from docscope_api.config import Settings
+from docscope_api.infrastructure.database.engine import create_configured_engine
 from docscope_api.infrastructure.database.experiments import SqlExperimentStore
 from docscope_domain import ProjectId, UserId
 
@@ -124,9 +124,9 @@ def build_experiment_router(
         "/experiments/{experiment_id}/runs",
         responses={404: {"model": ErrorEnvelope}},
     )
-    def list_experiment_runs(experiment_id: str, project_id: str = Query(min_length=1)) -> dict[
-        str, object
-    ]:
+    def list_experiment_runs(
+        experiment_id: str, project_id: str = Query(min_length=1)
+    ) -> dict[str, object]:
         return _handle_items(
             lambda: resolved_factory().list_evaluation_runs(
                 ProjectId(project_id),
@@ -249,7 +249,7 @@ def _http_error(status_code: int, code: str, message: str) -> HTTPException:
 
 
 def _build_service(settings: Settings) -> ExperimentService:
-    engine = create_engine(settings.database_url)
+    engine = create_configured_engine(settings)
     connection = engine.connect()
     transaction = connection.begin()
     service = ExperimentService(store=SqlExperimentStore(connection))

@@ -432,6 +432,7 @@ def _run(row: RowMapping) -> SourceRunEvidence:
 
 
 def _artifact(row: RowMapping) -> SourceArtifactEvidence:
+    expires_at = row["retention_expires_at"]
     return SourceArtifactEvidence(
         artifact_id=str(row["id"]),
         kind=str(row["kind"]),
@@ -440,7 +441,7 @@ def _artifact(row: RowMapping) -> SourceArtifactEvidence:
         checksum=str(row["checksum"]),
         logical_role=_optional_str(row["logical_role"]),
         artifact_version=int(row["artifact_version"]),
-        retained=True,
+        retained=expires_at is None or expires_at > datetime.now(tz=expires_at.tzinfo),
     )
 
 

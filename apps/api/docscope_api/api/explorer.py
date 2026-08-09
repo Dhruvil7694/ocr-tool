@@ -10,7 +10,6 @@ from typing import Any, cast
 from fastapi import APIRouter, HTTPException, Query, status
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel, ConfigDict
-from sqlalchemy import create_engine
 
 from docscope_api.application.artifacts import AllowAllArtifactAccess, ArtifactCatalogService
 from docscope_api.application.explorer import (
@@ -31,6 +30,8 @@ from docscope_api.application.explorer import (
 )
 from docscope_api.config import Settings
 from docscope_api.infrastructure.database.artifact_catalog import SqlArtifactCatalog
+from docscope_api.infrastructure.database.audit import SqlAuditRecorder
+from docscope_api.infrastructure.database.engine import create_configured_engine
 from docscope_api.infrastructure.database.explorer import SqlTraceExplorerStore
 from docscope_api.infrastructure.storage.keys import DeterministicArtifactKeyPolicy
 from docscope_api.infrastructure.storage.s3 import S3ArtifactStorage
@@ -278,8 +279,9 @@ def _http_error(status_code: int, code: str, message: str) -> HTTPException:
 
 
 def _build_service(settings: Settings) -> TraceExplorerService:
-    engine = create_engine(settings.database_url)
+    engine = create_configured_engine(settings)
     connection = engine.connect()
+    transaction = connection.begin()
     try:
         storage = S3ArtifactStorage.from_settings(settings)
         service = TraceExplorerService(
@@ -295,13 +297,16 @@ def _build_service(settings: Settings) -> TraceExplorerService:
                 signed_url_ttl=timedelta(seconds=settings.s3_presigned_url_ttl_seconds),
                 max_content_length=settings.artifact_max_bytes,
             ),
+            audit_recorder=SqlAuditRecorder(connection),
         )
     except Exception:
+        transaction.rollback()
         connection.close()
         engine.dispose()
         raise
     return _ClosingTraceExplorerService(
         service=service,
+        transaction=transaction,
         connection_close=connection.close,
         dispose_engine=engine.dispose,
     )
@@ -312,10 +317,12 @@ class _ClosingTraceExplorerService(TraceExplorerService):
         self,
         *,
         service: TraceExplorerService,
+        transaction: Any,
         connection_close: Callable[[], None],
         dispose_engine: Callable[[], None],
     ) -> None:
         self._service = service
+        self._transaction = transaction
         self._connection_close = connection_close
         self._dispose_engine = dispose_engine
 
@@ -337,11 +344,24 @@ class _ClosingTraceExplorerService(TraceExplorerService):
         return self._close_after(lambda: self._service.artifact_detail(project_id, artifact_id))
 
     def artifact_access(self, project_id: ProjectId, artifact_id: ArtifactId) -> ArtifactAccessView:
-        return self._close_after(lambda: self._service.artifact_access(project_id, artifact_id))
+        return self._close_after(
+            lambda: self._service.artifact_access(project_id, artifact_id),
+            commit=True,
+        )
 
-    def _close_after[ResultT](self, read: Callable[[], ResultT]) -> ResultT:
+    def _close_after[ResultT](
+        self, read: Callable[[], ResultT], *, commit: bool = False
+    ) -> ResultT:
         try:
-            return read()
+            result = read()
+            if commit:
+                self._transaction.commit()
+            else:
+                self._transaction.rollback()
+            return result
+        except Exception:
+            self._transaction.rollback()
+            raise
         finally:
             self._connection_close()
             self._dispose_engine()

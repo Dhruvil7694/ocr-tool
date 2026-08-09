@@ -2,9 +2,9 @@
 
 Date: 2026-08-09
 
-Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, P08 Evaluation Foundation and Validator DSL, P09 Datasets and Ground Truth, P10 Experiments and Comparison, P11 Replay and Regression, and P12 AI Failure Analysis are complete. P13 Production Hardening is ready.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, P08 Evaluation Foundation and Validator DSL, P09 Datasets and Ground Truth, P10 Experiments and Comparison, P11 Replay and Regression, P12 AI Failure Analysis, and P13 Production Hardening are complete.
 
-Current activity: P12 implementation is complete. P13 Production Hardening is ready, but do not implement P13 until explicitly instructed.
+Current activity: P13 Production Hardening is complete. After final Git handoff, the next activity is a separate whole-system release-readiness review.
 
 Implementation state:
 
@@ -28,6 +28,7 @@ Implementation state:
 - P10 experiments and comparison completed with Clean Architecture experiment service ports, SQL experiment/evaluation-run persistence using existing P03 tables, exact project-scoped version compatibility checks, deterministic idempotent evaluation-run shell manifests, run metric comparison with explicit compatibility issues, field/table evidence diffs through evaluation items, P10 FastAPI endpoints, and frontend `/projects/[projectId]/experiments` comparison route.
 - P11 replay and regression completed with exact captured-artifact replay, replay completeness states, immutable source manifest/version resolution, P04 artifact catalog integrity checks, deterministic P08 validator reuse over retained evidence, aggregate replay metric persistence, P10 compatibility reuse before regression, metric-aware policy evaluation, evaluation item/metric read APIs, leaderboard eligibility rows, and PostgreSQL fixture coverage with zero skips.
 - P12 AI failure analysis completed with a bounded project-scoped evidence-pack builder, provider-neutral AI analysis port, deterministic prompt-version usage, prompt input/output artifact catalog rows, structured observed-vs-inferred analysis payloads, citation validation against known evidence refs, first-class insufficient-evidence behavior, idempotent AI analysis creation, and P12 API endpoints.
+- P13 production hardening completed with production settings validation, request correlation and safe error middleware, request body limits, optional in-process rate limiting, configured database pool/timeouts, signed artifact audit logging, retention-aware replay partiality, queue isolation/backpressure settings, hardened Docker runtime defaults, production runbooks, and full backend/frontend validation.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
@@ -39,7 +40,7 @@ Active phase pointer:
 
 - Current phase ID: P13.
 - Current phase name: Production Hardening.
-- Current phase status: READY.
+- Current phase status: COMPLETE.
 - Active phase document: `docs/14-execution/phases/P13_PRODUCTION_HARDENING.md`.
 
 Next phase pointer:
@@ -48,6 +49,16 @@ Next phase pointer:
 - Next phase name: None.
 - Next phase status: None.
 - Next phase document: None.
+
+P13 completion evidence:
+
+- Focused P13 hardening tests passed: 22 passed, 0 skipped, 1 existing Starlette `python_multipart` deprecation warning.
+- Full backend tests passed: 177 passed, 0 skipped, 1 existing Starlette `python_multipart` deprecation warning.
+- Ruff lint passed across `apps/api`.
+- Full backend mypy passed across `docscope_api` and `docscope_domain`.
+- Frontend lint, typecheck, production build, and high-severity npm audit passed.
+- Alembic heads/current both report `20260809_0003 (head)`; no P13 migration was added.
+- Docker Compose config passed with the known local Docker config permission warning.
 
 P12 completion evidence:
 

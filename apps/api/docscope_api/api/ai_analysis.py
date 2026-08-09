@@ -10,7 +10,6 @@ from typing import Annotated, Any, cast
 from fastapi import APIRouter, Header, HTTPException, Query, Response, status
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import create_engine
 
 from docscope_api.application.ai_analysis import (
     AiAnalysisConflictError,
@@ -24,6 +23,7 @@ from docscope_api.application.ai_analysis import (
 )
 from docscope_api.config import Settings
 from docscope_api.infrastructure.database.ai_analysis import SqlAiAnalysisStore
+from docscope_api.infrastructure.database.engine import create_configured_engine
 from docscope_domain import ProjectId, UserId
 
 
@@ -156,7 +156,7 @@ def _http_error(status_code: int, code: str, message: str) -> HTTPException:
 
 
 def _build_service(settings: Settings) -> AiFailureAnalysisService:
-    engine = create_engine(settings.database_url)
+    engine = create_configured_engine(settings)
     connection = engine.connect()
     transaction = connection.begin()
     service = AiFailureAnalysisService(store=SqlAiAnalysisStore(connection))

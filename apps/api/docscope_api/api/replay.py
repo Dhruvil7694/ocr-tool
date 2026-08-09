@@ -11,7 +11,6 @@ from typing import Any, cast
 from fastapi import APIRouter, HTTPException, Query, Response, status
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import create_engine
 
 from docscope_api.application.experiments import ExperimentService
 from docscope_api.application.replay import (
@@ -33,6 +32,7 @@ from docscope_api.application.replay import (
     ReplayValidationError,
 )
 from docscope_api.config import Settings
+from docscope_api.infrastructure.database.engine import create_configured_engine
 from docscope_api.infrastructure.database.experiments import SqlExperimentStore
 from docscope_api.infrastructure.database.replay import SqlReplayStore
 from docscope_domain import ProjectId, UserId
@@ -246,7 +246,7 @@ def _http_error(status_code: int, code: str, message: str) -> HTTPException:
 
 
 def _build_service(settings: Settings) -> ReplayService:
-    engine = create_engine(settings.database_url)
+    engine = create_configured_engine(settings)
     connection = engine.connect()
     transaction = connection.begin()
     experiment_service = ExperimentService(store=SqlExperimentStore(connection))

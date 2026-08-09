@@ -344,6 +344,29 @@ class TraceExplorerStore(Protocol):
     ) -> LineageGraphView: ...
 
 
+class ArtifactAccessAuditRecorder(Protocol):
+    def record_artifact_access(
+        self,
+        scope: ProjectScope,
+        artifact_id: ArtifactId,
+        *,
+        action: str,
+        outcome: str,
+    ) -> None: ...
+
+
+class NoopArtifactAccessAuditRecorder:
+    def record_artifact_access(
+        self,
+        scope: ProjectScope,
+        artifact_id: ArtifactId,
+        *,
+        action: str,
+        outcome: str,
+    ) -> None:
+        return None
+
+
 class TraceExplorerService:
     """Read-only trace and artifact explorer use cases."""
 
@@ -352,9 +375,11 @@ class TraceExplorerService:
         *,
         store: TraceExplorerStore,
         artifact_service: ArtifactCatalogService,
+        audit_recorder: ArtifactAccessAuditRecorder | None = None,
     ) -> None:
         self._store = store
         self._artifact_service = artifact_service
+        self._audit_recorder = audit_recorder or NoopArtifactAccessAuditRecorder()
 
     def list_traces(
         self,
@@ -456,11 +481,23 @@ class TraceExplorerService:
         try:
             access = self._artifact_service.presign_read(scope, artifact_id)
         except ArtifactAccessDenied as error:
+            self._audit_recorder.record_artifact_access(
+                scope,
+                artifact_id,
+                action="artifact.presign_read",
+                outcome="denied",
+            )
             raise TraceExplorerAccessDeniedError(str(error)) from error
         except ArtifactObjectNotFound as error:
             raise TraceExplorerNotFoundError(str(error)) from error
         except ArtifactStorageError as error:
             raise TraceExplorerStorageError(str(error)) from error
+        self._audit_recorder.record_artifact_access(
+            scope,
+            artifact_id,
+            action="artifact.presign_read",
+            outcome="allowed",
+        )
         return _access_view(artifact_id, access)
 
     def _require_scope(self, project_id: ProjectId) -> ProjectScope:

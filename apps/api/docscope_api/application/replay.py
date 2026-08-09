@@ -98,6 +98,7 @@ class ArtifactReplayRef:
     checksum: str
     artifact_version: int
     logical_role: str | None
+    retained: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -625,6 +626,7 @@ def replay_eligibility(
                 "checksum": artifact.checksum,
                 "artifact_version": artifact.artifact_version,
                 "logical_role": artifact.logical_role,
+                "retained": artifact.retained,
             }
             for item in source.items
             for artifact in item.artifacts
@@ -893,6 +895,15 @@ def _item_replay_issues(item: ReplayItemSource) -> tuple[ReplayIssue, ...]:
                 ReplayIssue(
                     code="artifact_identity_mismatch",
                     message="artifact kind does not match the run reference",
+                    reference_type="artifact",
+                    reference_id=artifact.artifact_id,
+                )
+            )
+        if not artifact.retained:
+            issues.append(
+                ReplayIssue(
+                    code="artifact_retention_expired",
+                    message="required artifact has expired under retention policy",
                     reference_type="artifact",
                     reference_id=artifact.artifact_id,
                 )

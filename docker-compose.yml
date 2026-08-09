@@ -84,7 +84,15 @@ services:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
-    command: ["celery", "-A", "docscope_api.worker:celery_app", "worker", "--loglevel=INFO"]
+    command:
+      [
+        "celery",
+        "-A",
+        "docscope_api.worker:celery_app",
+        "worker",
+        "--loglevel=INFO",
+        "--queues=foundation,jobs,outbox,rendering,ingestion,ocr,validation,evaluation,replay,ai_analysis,reporting",
+      ]
     env_file:
       - .env.example
     environment:

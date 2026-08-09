@@ -10,7 +10,6 @@ from typing import Annotated, Any, cast
 from fastapi import APIRouter, Header, HTTPException, Response, status
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import create_engine
 
 from docscope_api.application.datasets import (
     DatasetConflictError,
@@ -32,6 +31,7 @@ from docscope_api.application.datasets import (
 )
 from docscope_api.config import Settings
 from docscope_api.infrastructure.database.datasets import SqlDatasetStore
+from docscope_api.infrastructure.database.engine import create_configured_engine
 from docscope_domain import DocumentId, ProjectId, UserId
 
 
@@ -298,7 +298,7 @@ def _http_error(status_code: int, code: str, message: str) -> HTTPException:
 
 
 def _build_service(settings: Settings) -> DatasetService:
-    engine = create_engine(settings.database_url)
+    engine = create_configured_engine(settings)
     connection = engine.connect()
     transaction = connection.begin()
     service = DatasetService(store=SqlDatasetStore(connection))
@@ -349,9 +349,7 @@ class _TransactionalDatasetService(DatasetService):
     def dataset_version(self, dataset_version_id: str) -> DatasetVersionView:
         return self._close_after(lambda: self._service.dataset_version(dataset_version_id))
 
-    def list_dataset_documents(
-        self, dataset_version_id: str
-    ) -> tuple[DatasetDocumentView, ...]:
+    def list_dataset_documents(self, dataset_version_id: str) -> tuple[DatasetDocumentView, ...]:
         return self._close_after(lambda: self._service.list_dataset_documents(dataset_version_id))
 
     def create_ground_truth_set(

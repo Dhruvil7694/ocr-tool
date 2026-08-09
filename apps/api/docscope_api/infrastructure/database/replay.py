@@ -585,6 +585,7 @@ def _replay_item_result(row: RowMapping) -> ReplayItemResult:
 
 
 def _artifact(row: RowMapping) -> ArtifactReplayRef:
+    expires_at = _optional_datetime(row["retention_expires_at"])
     return ArtifactReplayRef(
         artifact_id=str(row["id"]),
         ocr_run_id=str(row["ocr_run_id"]),
@@ -592,6 +593,7 @@ def _artifact(row: RowMapping) -> ArtifactReplayRef:
         checksum=str(row["checksum"]),
         artifact_version=int(row["artifact_version"]),
         logical_role=_optional_str(row["logical_role"]),
+        retained=expires_at is None or expires_at > datetime.now(tz=expires_at.tzinfo),
     )
 
 

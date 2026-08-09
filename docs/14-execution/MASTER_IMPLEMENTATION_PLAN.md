@@ -4,14 +4,14 @@
 
 - Project name: DocScope.
 - Architecture version: ADR-0001 through ADR-0003 accepted; trace-first MVP with captured-artifact replay.
-- Documentation version: 0.0.17 P12 completion baseline.
+- Documentation version: 0.0.19 P13 completion baseline.
 - Current milestone: M6 AI Analysis and Production Readiness.
 - Current phase ID: P13.
 - Current phase name: Production Hardening.
-- Current phase status: READY.
-- Active branch: feature/p12-ai-failure-analysis; P12 AI Failure Analysis is complete and P13 is ready. Do not implement P13 until explicitly instructed.
+- Current phase status: COMPLETE.
+- Active branch: main after final P13 handoff; P13 Production Hardening is complete. No post-MVP implementation phase is active.
 - Last updated timestamp policy: update this file with the local date whenever phase status, blocker state, dependency state, or completion evidence changes.
-- Overall implementation progress: 96.43 percent implementation complete; P01 through P12 contribute 108 of 112 planned implementation points.
+- Overall implementation progress: 100 percent implementation complete; P01 through P13 contribute all 112 planned implementation points.
 - Current blocker summary: No active blocker.
 - Pre-implementation inspection: workspace root contained only `docs`; no application implementation existed outside documentation; P01 was the only `READY` phase before implementation.
 - P01 completion evidence: backend, frontend, migration, worker, Docker Compose, Docker image build, health, and readiness validation passed on 2026-08-06. See [reports/P01_COMPLETION_REPORT.md](reports/P01_COMPLETION_REPORT.md).
@@ -26,6 +26,7 @@
 - P10 completion evidence: experiment service/API, deterministic evaluation-run shell creation, exact version compatibility checks, aggregate metric comparison API, frontend experiment comparison route, and backend/frontend validation passed on 2026-08-09. See [reports/P10_COMPLETION_REPORT.md](reports/P10_COMPLETION_REPORT.md).
 - P11 completion evidence: exact captured-artifact replay, replay completeness reporting, deterministic metric recomputation, metric-aware regression policy evaluation, leaderboard eligibility API, project-scoped SQL persistence using existing evaluation tables, and backend validation passed on 2026-08-09. See [reports/P11_COMPLETION_REPORT.md](reports/P11_COMPLETION_REPORT.md).
 - P12 completion evidence: evidence-pack builder, provider-neutral AI analysis port, prompt-version integration, prompt input/output artifact records, grounded citation validation, insufficient-evidence behavior, AI analysis APIs, and backend validation passed on 2026-08-09. See [reports/P12_COMPLETION_REPORT.md](reports/P12_COMPLETION_REPORT.md).
+- P13 completion evidence: production config validation, request correlation and safe error middleware, signed artifact audit logging, retention-aware replay partiality, queue isolation/backpressure config, hardened Docker runtime defaults, deployment/security/observability runbooks, and full backend/frontend validation passed on 2026-08-09. See [reports/P13_COMPLETION_REPORT.md](reports/P13_COMPLETION_REPORT.md).
 - Milestone numbering note: M1 is Documentation and Product Foundation from [../09-project-management/milestones.md](../09-project-management/milestones.md). Implementation execution begins at M2 intentionally.
 
 ## Product Principles
@@ -121,7 +122,7 @@ The requested `P08_EVALUATION_ENGINE` phase would conflict with existing archite
 | P10 | Experiments and Comparison | M5 | COMPLETE | P07, P08, P09 | Experiments and pipeline comparison workflow | High | L | [P10_EXPERIMENTS_AND_COMPARISON.md](phases/P10_EXPERIMENTS_AND_COMPARISON.md) |
 | P11 | Replay and Regression | M5 | COMPLETE | P10 | Evaluation replay, regression gates, leaderboard basis | Critical | XL | [P11_REPLAY_AND_REGRESSION.md](phases/P11_REPLAY_AND_REGRESSION.md) |
 | P12 | AI Failure Analysis | M6 | COMPLETE | P07, P11 | Evidence-cited AI analysis with insufficient-evidence behavior | High | L | [P12_AI_FAILURE_ANALYSIS.md](phases/P12_AI_FAILURE_ANALYSIS.md) |
-| P13 | Production Hardening | M6 | READY | P11, P12 | Security, observability, deployment, retention hardening | Critical | XL | [P13_PRODUCTION_HARDENING.md](phases/P13_PRODUCTION_HARDENING.md) |
+| P13 | Production Hardening | M6 | COMPLETE | P11, P12 | Security, observability, deployment, retention hardening | Critical | XL | [P13_PRODUCTION_HARDENING.md](phases/P13_PRODUCTION_HARDENING.md) |
 
 ## Dependency Graph
 
@@ -163,7 +164,7 @@ Total planned implementation weight: 112 points. A phase contributes weight only
 ## Current Execution Pointer
 
 - Exact current phase: P13 Production Hardening.
-- Exact next action: implement only P13 Production Hardening when explicitly instructed after reading the P13 phase document and required execution protocol docs.
+- Exact next action: perform a whole-system release-readiness review when explicitly requested. Do not begin post-MVP implementation without a new approved planning cycle.
 - Exact phase document Codex must read: [phases/P13_PRODUCTION_HARDENING.md](phases/P13_PRODUCTION_HARDENING.md).
 - Files that must be updated when work completes:
   - [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md)

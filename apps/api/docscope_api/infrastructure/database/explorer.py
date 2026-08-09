@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from datetime import datetime
 from typing import Any
 
 import sqlalchemy as sa
@@ -520,6 +521,7 @@ def _artifact_statement() -> sa.Select[tuple[Any, ...]]:
         artifacts.c.ocr_run_id,
         artifacts.c.producer_type,
         artifacts.c.producer_version,
+        artifacts.c.retention_expires_at,
         artifacts.c.created_at,
         parent_count.label("parent_count"),
         child_count.label("child_count"),
@@ -554,6 +556,7 @@ def _summary_from_row(row: Mapping[str, Any]) -> TraceSummary:
 
 
 def _artifact_from_row(row: Mapping[str, Any]) -> ArtifactSummaryView:
+    expires_at = row["retention_expires_at"]
     return ArtifactSummaryView(
         artifact_id=str(row["id"]),
         kind=str(row["kind"]),
@@ -570,6 +573,7 @@ def _artifact_from_row(row: Mapping[str, Any]) -> ArtifactSummaryView:
         created_at=row["created_at"],
         parent_count=int(row["parent_count"]),
         child_count=int(row["child_count"]),
+        retained=expires_at is None or expires_at > datetime.now(tz=expires_at.tzinfo),
     )
 
 

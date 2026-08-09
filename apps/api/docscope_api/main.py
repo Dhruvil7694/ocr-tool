@@ -18,7 +18,8 @@ from docscope_api.application.explorer import TraceExplorerService
 from docscope_api.application.replay import ReplayService
 from docscope_api.application.traces import TraceIngestionService
 from docscope_api.config import Settings, get_settings
-from docscope_api.logging import configure_logging
+from docscope_api.logging import configure_logging, current_correlation_id
+from docscope_api.middleware import install_runtime_hardening
 from docscope_api.readiness import check_readiness
 
 
@@ -42,6 +43,7 @@ def create_app(
         docs_url="/docs",
         redoc_url=None,
     )
+    install_runtime_hardening(app, resolved_settings)
 
     @app.exception_handler(HTTPException)
     async def http_exception_handler(
@@ -49,8 +51,44 @@ def create_app(
         exc: HTTPException,
     ) -> JSONResponse:
         if isinstance(exc.detail, dict) and "error" in exc.detail:
-            return JSONResponse(status_code=exc.status_code, content=exc.detail)
-        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+            payload = dict(exc.detail)
+            error = dict(payload["error"])
+            error.setdefault("correlation_id", _request_correlation_id(request))
+            return JSONResponse(status_code=exc.status_code, content={"error": error})
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={
+                "error": {
+                    "code": "HTTP_ERROR",
+                    "message": str(exc.detail),
+                    "correlation_id": _request_correlation_id(request),
+                }
+            },
+        )
+
+    @app.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+        # The traceback is retained in logs, while API clients get a stable non-sensitive envelope.
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "unhandled request failure",
+            extra={
+                "correlation_id": _request_correlation_id(request),
+                "method": request.method,
+                "path": request.url.path,
+            },
+        )
+        return JSONResponse(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content={
+                "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "unexpected server error",
+                    "correlation_id": _request_correlation_id(request),
+                }
+            },
+        )
 
     @app.get("/healthz", tags=["foundation"])
     def health() -> dict[str, str]:
@@ -89,6 +127,11 @@ def create_app(
     )
 
     return app
+
+
+def _request_correlation_id(request: Request) -> str:
+    state_value = getattr(request.state, "correlation_id", None)
+    return str(state_value or current_correlation_id() or "unknown")
 
 
 app = create_app()

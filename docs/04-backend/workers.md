@@ -49,6 +49,19 @@ P05 establishes the initial Celery routing baseline:
 - `jobs`: reserved for job lifecycle orchestration messages.
 - `outbox`: reserved for durable outbox dispatch messages.
 
+P13 expands the configured routing map so production workers can be isolated by workload:
+
+- `rendering`.
+- `ingestion`.
+- `ocr`.
+- `validation`.
+- `evaluation`.
+- `replay`.
+- `ai_analysis`.
+- `reporting`.
+
+The local Compose worker binds all queues for convenience. Production should run separate worker pools with queue-specific concurrency, autoscaling, and cost controls.
+
 Celery remains infrastructure-only at P05. Product workers must pass stable serialized identifiers through queues and use application services for state changes; ORM rows and domain objects must not be sent through Celery payloads.
 
 ## Retry Strategy
@@ -63,6 +76,19 @@ Celery remains infrastructure-only at P05. Product workers must pass stable seri
 Retries must preserve idempotency keys and must never create duplicate runs, metrics, validation results, or reports.
 
 P05 uses at-least-once outbox delivery semantics. If publishing succeeds and the process fails before the dispatched state is recorded, the event may be delivered again. Consumers must handle duplicate event IDs idempotently; DocScope does not claim exactly-once delivery.
+
+## Backpressure and Resource Limits
+
+P13 configures Celery with:
+
+- Late acknowledgement and reject-on-worker-lost to avoid silently losing work.
+- `DOCSCOPE_WORKER_PREFETCH_MULTIPLIER` default `1`.
+- `DOCSCOPE_WORKER_TASK_SOFT_TIME_LIMIT_SECONDS` default `300`.
+- `DOCSCOPE_WORKER_TASK_TIME_LIMIT_SECONDS` default `330`.
+- `DOCSCOPE_WORKER_MAX_TASKS_PER_CHILD` default `100`.
+- `DOCSCOPE_WORKER_AI_ANALYSIS_RATE_LIMIT` default `10/m`.
+
+These are runtime limits, not product guarantees. Production operators must set per-queue worker counts and provider-specific rate limits according to plan, tenant, and cost policy.
 
 ## Replay Jobs
 

@@ -10,7 +10,6 @@ from typing import Any, cast
 from fastapi import APIRouter, HTTPException, Response, status
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import create_engine
 
 from docscope_api.application.evaluation import (
     EvaluationError,
@@ -24,6 +23,7 @@ from docscope_api.application.evaluation import (
     ValidatorDefinition,
 )
 from docscope_api.config import Settings
+from docscope_api.infrastructure.database.engine import create_configured_engine
 from docscope_api.infrastructure.database.evaluation import SqlEvaluationStore
 from docscope_domain import PipelineExecutionId, ProjectId
 
@@ -57,9 +57,7 @@ def build_evaluation_router(
         responses={404: {"model": ErrorEnvelope}, 422: {"model": ErrorEnvelope}},
     )
     def list_validators(project_id: str) -> dict[str, object]:
-        return _handle_items(
-            lambda: resolved_factory().list_validators(ProjectId(project_id))
-        )
+        return _handle_items(lambda: resolved_factory().list_validators(ProjectId(project_id)))
 
     @router.post(
         "/validators",
@@ -163,7 +161,7 @@ def _http_error(status_code: int, code: str, message: str) -> HTTPException:
 
 
 def _build_service(settings: Settings) -> ValidationExecutionService:
-    engine = create_engine(settings.database_url)
+    engine = create_configured_engine(settings)
     connection = engine.connect()
     transaction = connection.begin()
     service = ValidationExecutionService(store=SqlEvaluationStore(connection))
