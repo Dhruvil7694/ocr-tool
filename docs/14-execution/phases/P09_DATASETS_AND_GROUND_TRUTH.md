@@ -5,7 +5,7 @@
 - Phase ID: P09.
 - Phase name: Datasets and Ground Truth.
 - Milestone: M5 Evaluation and Benchmarking.
-- Status: PLANNED.
+- Status: READY.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P03, P08.
 - Risk level: High.

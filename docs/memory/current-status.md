@@ -2,9 +2,9 @@
 
 Date: 2026-08-09
 
-Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, and P07 Trace and Artifact Explorer are complete. P08 Evaluation Foundation and Validator DSL is ready.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, and P08 Evaluation Foundation and Validator DSL are complete. P09 Datasets and Ground Truth is ready.
 
-Current activity: implement only `P08 Evaluation Foundation and Validator DSL` after the P07 handoff branch exists.
+Current activity: prepare for `P09 Datasets and Ground Truth`. Do not implement P09 until explicitly requested.
 
 Implementation state:
 
@@ -23,6 +23,7 @@ Implementation state:
 - P05 jobs and outbox completed with SQL-backed idempotent jobs, bounded retries, stale-running recovery, PostgreSQL `FOR UPDATE SKIP LOCKED` claiming, transactional outbox persistence, bounded dispatch failure handling, and Celery/Redis queue routing.
 - P06 canonical trace ingestion completed with a versioned project trace API, schema endpoint, contract validation, provider-independent normalization, idempotent replay detection, raw and normalized retained artifacts, table-cell artifacts, artifact lineage, OCR/VLM run projections, fields, boxes, tables, and `trace.ingested` outbox events.
 - P07 trace and artifact explorer completed with project-scoped read APIs, cursor-paginated trace list, run/stage/field/box/table/artifact/lineage views, authorized signed artifact access, partial replay handling, and a frontend trace explorer route.
+- P08 evaluation foundation completed with deterministic validator DSL, built-in validators for required field, regex, date, currency, subtotal, duplicate field, and document integrity, project-scoped validator/validation APIs, validation result persistence with evidence references, metric-definition seed/lookup, run-level validator pass rate and critical failure rate metrics, and a minimal Alembic constraint migration for `required_field`.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
@@ -32,10 +33,18 @@ Current blocker:
 
 Active phase pointer:
 
-- Current phase ID: P08.
-- Current phase name: Evaluation Foundation and Validator DSL.
+- Current phase ID: P09.
+- Current phase name: Datasets and Ground Truth.
 - Current phase status: READY.
-- Active phase document: `docs/14-execution/phases/P08_EVALUATION_ENGINE.md`.
+- Active phase document: `docs/14-execution/phases/P09_DATASETS_AND_GROUND_TRUTH.md`.
+
+P08 completion evidence:
+
+- Full backend tests passed: 121 passed, 0 skipped, 1 existing Starlette deprecation warning.
+- Focused P08 PostgreSQL integration tests passed: 2 passed, 0 skipped.
+- Ruff lint passed across the repository.
+- Full backend mypy passed across `docscope_api` and `docscope_domain`.
+- Alembic upgraded to `20260809_0003 (head)`.
 
 P07 completion evidence:
 

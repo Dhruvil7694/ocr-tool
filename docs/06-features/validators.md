@@ -10,9 +10,15 @@ MVP customization uses validator configuration and DSL rules. Custom code valida
 
 ## Built-In Validators
 
+P08 implements the deterministic subset below for ingested runs. Layout, reading order, field consistency, model-assisted checks, and customer plugin validators remain future work.
+
+### Required Field Validator
+
+Checks whether a configured field exists and has a non-empty value.
+
 ### Subtotal Validator
 
-Checks whether line items, tax, discount, and subtotal fields reconcile.
+Checks whether configured component fields reconcile to a configured total field within tolerance.
 
 ### Date Validator
 
@@ -26,9 +32,13 @@ Checks field values against configured regular expressions.
 
 Checks expected spatial relationships, such as signature below terms or totals near the bottom of an invoice.
 
+Status: deferred beyond P08.
+
 ### Reading Order Validator
 
 Checks whether extracted text order matches visual document order.
+
+Status: deferred beyond P08.
 
 ### Currency Validator
 
@@ -38,13 +48,15 @@ Checks currency symbol, ISO code, decimal precision, thousands separators, and m
 
 Checks whether repeated fields match across pages, tables, headers, and summaries.
 
+Status: deferred beyond P08.
+
 ### Duplicate Field Validator
 
 Detects when the same logical field is extracted multiple times without disambiguation.
 
 ### Document Integrity Validator
 
-Checks missing pages, corrupted renderings, required sections, unreadable pages, and checksum consistency.
+Checks terminal run status, document page presence, and normalized trace artifact presence in P08. Broader corruption, required-section, unreadable-page, and checksum consistency checks are deferred.
 
 ## Acceptance Criteria
 

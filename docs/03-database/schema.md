@@ -444,7 +444,7 @@ Indexes:
 - `organization_id`.
 - `project_id`.
 - `name`: validator name.
-- `type`: regex, date, subtotal, layout, reading_order, currency, consistency, duplicate, integrity, custom.
+- `type`: required_field, regex, date, subtotal, layout, reading_order, currency, consistency, duplicate, integrity, custom.
 - `scope`: field, table, page, document, run.
 - `severity`: info, warning, error, critical.
 - `config_json`: validator configuration.

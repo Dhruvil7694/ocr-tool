@@ -683,6 +683,7 @@ validators = sa.Table(
     enum_check(
         "type",
         (
+            "required_field",
             "regex",
             "date",
             "subtotal",

@@ -57,9 +57,33 @@ Normalized sequence agreement between expected and extracted text order.
 
 Percentage of validator executions that passed.
 
+P08 formula: `passed_results / non_error_results * 100`.
+
+P08 implementation record:
+
+- Metric definition name: `validator_pass_rate`.
+- Version key: `v1`.
+- Unit: `percent`.
+- Aggregation: `document_weighted`.
+- Scope: project-scoped metric definition, run-level metric row.
+- Denominator excludes validator execution `error` results. `skipped` results remain in the denominator because they represent known insufficient evidence for configured validators.
+
 ### Critical Failure Rate
 
 Percentage of documents with at least one critical validation failure.
+
+P08 run-level foundation formula: `critical_failed_or_error_results / critical_validator_results * 100`.
+
+P08 implementation record:
+
+- Metric definition name: `critical_failure_rate`.
+- Version key: `v1`.
+- Unit: `percent`.
+- Aggregation: `document_weighted`.
+- Scope: project-scoped metric definition, run-level metric row.
+- Failed and error statuses both count as critical failures for critical-severity validators.
+
+Dataset-level and experiment-level aggregation semantics remain P09-P11 work.
 
 ## Operational Metrics
 
@@ -87,6 +111,8 @@ Each metric definition version records:
 - Normalization rules.
 - Exclusion rules.
 - Test fixtures.
+
+P08 persists metric definitions in `metric_definitions` and metric observations in `metrics`. It does not create `evaluation_runs`, dataset metrics, experiment metrics, leaderboards, or regression gates.
 
 ## Missing and Ambiguous Values
 

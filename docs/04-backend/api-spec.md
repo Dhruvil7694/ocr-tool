@@ -94,10 +94,12 @@ Artifact detail returns sanitized catalog metadata and lineage only. Storage loc
 ### Validators
 
 - `GET /api/v1/projects/{projectId}/validators`: list validators.
-- `POST /api/v1/projects/{projectId}/validators`: create validator.
-- `PATCH /api/v1/validators/{validatorId}`: update validator.
-- `POST /api/v1/runs/{runId}/validation-runs`: run validators.
-- `GET /api/v1/runs/{runId}/validation-results`: list validation results.
+- `POST /api/v1/projects/{projectId}/validators`: create deterministic built-in validator.
+- `GET /api/v1/projects/{projectId}/metric-definitions`: list or seed P08 validation metric definitions.
+- `POST /api/v1/projects/{projectId}/runs/{runId}/validation-runs`: synchronously run enabled validators for an ingested run.
+- `GET /api/v1/projects/{projectId}/runs/{runId}/validation-results`: list validation results.
+
+P08 supports deterministic built-ins only: `required_field`, `regex`, `date`, `currency`, `subtotal`, `duplicate`, and `integrity`. Invalid validator config returns `422 VALIDATION_FAILED`. Missing projects or runs return `404 NOT_FOUND`. P08 does not implement validator update, asynchronous validation jobs, model-assisted validators, customer plugin execution, datasets, experiments, replay gates, or leaderboards.
 
 ### Datasets and Ground Truth
 

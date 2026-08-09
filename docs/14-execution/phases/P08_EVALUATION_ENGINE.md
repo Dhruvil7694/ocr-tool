@@ -5,7 +5,7 @@
 - Phase ID: P08.
 - Phase name: Evaluation Foundation and Validator DSL.
 - Milestone: M5 Evaluation and Benchmarking.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P06.
 - Risk level: High.
@@ -56,12 +56,12 @@ Evaluation requires deterministic checks before datasets and experiments can be 
 
 ## Deliverables
 
-- Validator DSL schema.
-- Built-in deterministic validators.
-- Metric-definition seed or creation path.
-- Validation service and result persistence.
-- Evidence references in validation results.
-- Unit/contract tests for validators and metrics.
+- Validator DSL schema implemented in `docscope_api.application.evaluation`.
+- Built-in deterministic validators implemented for required field, regex, date, currency, subtotal, duplicate field, and document integrity.
+- Metric-definition seed/lookup implemented for `validator_pass_rate` and `critical_failure_rate`.
+- Validation service and project-scoped API endpoints implemented over ingested P06 runs.
+- Validation results persist to `validation_results` with field/page/artifact evidence references.
+- Unit, API, boundary, migration, and PostgreSQL integration tests added.
 
 ## Files and Areas Expected to Change
 
@@ -96,7 +96,7 @@ Contracts: validators, validation_results, metric_definitions, evidence_json, va
 - Unit tests: each built-in validator.
 - Integration tests: run validation against persisted trace fixture.
 - Contract tests: DSL config and validation result schema.
-- Migration tests: not applicable beyond P03.
+- Migration tests: P08 adds a minimal validator type check-constraint migration.
 - Failure-path tests: invalid config, missing field, malformed value.
 - Static analysis: yes.
 - Linting: yes.
@@ -104,15 +104,19 @@ Contracts: validators, validation_results, metric_definitions, evidence_json, va
 
 ## Validation Commands
 
-Use backend validation commands from P01. Add validator contract-test command only if tooling exists.
+- `python -m pytest -q`: 121 passed, 0 skipped, 1 existing Starlette warning.
+- `python -m pytest apps/api/tests/evaluation/test_evaluation_integration.py -q`: 2 passed, 0 skipped.
+- `python -m ruff check .`: passed.
+- `python -m mypy apps/api/docscope_api apps/api/docscope_domain`: passed.
+- `$env:PYTHONPATH='apps/api'; python -m alembic -c infra\migrations\alembic.ini upgrade head`: passed.
 
 ## Acceptance Criteria
 
-- Built-in validators produce deterministic results on fixed fixtures.
-- Validation results store evidence references.
-- Invalid validator configs are rejected.
-- Metric definitions are versioned records.
-- No datasets, experiments, replay gates, AI analysis, or plugins are implemented.
+- Built-in validators produce deterministic results on fixed fixtures: satisfied by `test_required_field_passes_and_is_deterministic` and related validator tests.
+- Validation results store evidence references: satisfied by API and PostgreSQL integration tests.
+- Invalid validator configs are rejected: satisfied by regex DSL rejection tests and API 422 coverage.
+- Metric definitions are versioned records: satisfied by SQL metric-definition seed/lookup and integration assertions.
+- No datasets, experiments, replay gates, AI analysis, or plugins are implemented: satisfied by scoped file changes and review.
 
 ## Definition of Done
 

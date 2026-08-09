@@ -4,12 +4,12 @@ Implement the next approved implementation phase defined by the master implement
 
 Active phase:
 
-- Phase ID: P08.
-- Phase name: Evaluation Foundation and Validator DSL.
-- Phase document: `docs/14-execution/phases/P08_EVALUATION_ENGINE.md`.
+- Phase ID: P09.
+- Phase name: Datasets and Ground Truth.
+- Phase document: `docs/14-execution/phases/P09_DATASETS_AND_GROUND_TRUTH.md`.
 
 Required first action:
 
-Read the P08 phase document and required execution protocol docs, then implement only deterministic validator and metric-definition foundation capabilities.
+Read the P09 phase document and required execution protocol docs, then implement only dataset, dataset-version, ground-truth-set, ground-truth-record, annotation/import contract, and coverage capabilities.
 
-Do not implement P09 or any later phase during P08.
+Do not implement P10 or any later phase during P09.
