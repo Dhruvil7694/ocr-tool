@@ -229,9 +229,7 @@ class DatasetStore(Protocol):
     def dataset_version(self, dataset_version_id: str) -> DatasetVersionView | None:
         """Return a dataset version."""
 
-    def list_dataset_documents(
-        self, dataset_version_id: str
-    ) -> tuple[DatasetDocumentView, ...]:
+    def list_dataset_documents(self, dataset_version_id: str) -> tuple[DatasetDocumentView, ...]:
         """List frozen dataset members."""
 
     def create_ground_truth_set(
@@ -243,9 +241,7 @@ class DatasetStore(Protocol):
     ) -> GroundTruthSetView:
         """Create a draft ground-truth set."""
 
-    def list_ground_truth_sets(
-        self, dataset_version_id: str
-    ) -> tuple[GroundTruthSetView, ...]:
+    def list_ground_truth_sets(self, dataset_version_id: str) -> tuple[GroundTruthSetView, ...]:
         """List ground-truth sets for a dataset version."""
 
     def upsert_ground_truth_records(
@@ -293,9 +289,7 @@ class DatasetService:
     def dataset_version(self, dataset_version_id: str) -> DatasetVersionView:
         return self._require_dataset_version(dataset_version_id)
 
-    def list_dataset_documents(
-        self, dataset_version_id: str
-    ) -> tuple[DatasetDocumentView, ...]:
+    def list_dataset_documents(self, dataset_version_id: str) -> tuple[DatasetDocumentView, ...]:
         self._require_dataset_version(dataset_version_id)
         return self._store.list_dataset_documents(dataset_version_id)
 
@@ -311,9 +305,7 @@ class DatasetService:
             now=now or _now(),
         )
 
-    def list_ground_truth_sets(
-        self, dataset_version_id: str
-    ) -> tuple[GroundTruthSetView, ...]:
+    def list_ground_truth_sets(self, dataset_version_id: str) -> tuple[GroundTruthSetView, ...]:
         self._require_dataset_version(dataset_version_id)
         return self._store.list_ground_truth_sets(dataset_version_id)
 
@@ -356,9 +348,7 @@ class DatasetService:
         _validate_non_empty(dataset_version_id, "dataset_version_id")
         dataset_version = self._store.dataset_version(dataset_version_id)
         if dataset_version is None:
-            raise DatasetNotFoundError(
-                f"dataset version {dataset_version_id} was not found"
-            )
+            raise DatasetNotFoundError(f"dataset version {dataset_version_id} was not found")
         return dataset_version
 
 

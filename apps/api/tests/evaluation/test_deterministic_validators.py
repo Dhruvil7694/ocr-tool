@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
+from typing import cast
 
 import pytest
 
@@ -20,7 +22,9 @@ NOW = datetime(2026, 8, 9, 10, tzinfo=UTC)
 SCOPE = ProjectScope(OrganizationId("org_p08_unit"), ProjectId("project_p08_unit"))
 
 
-def _bundle(*fields: EvidenceField, normalized_artifact_id: str | None = "artifact_normalized"):
+def _bundle(
+    *fields: EvidenceField, normalized_artifact_id: str | None = "artifact_normalized"
+) -> RunEvidenceBundle:
     return RunEvidenceBundle(
         scope=SCOPE,
         document_id=DocumentId("document_p08_unit"),
@@ -50,7 +54,9 @@ def _field(field_id: str, key: str, value: object, *, value_type: str = "string"
     )
 
 
-def _validator(validator_type: str, config: dict[str, object], *, severity: str = "error"):
+def _validator(
+    validator_type: str, config: dict[str, object], *, severity: str = "error"
+) -> ValidatorDefinition:
     return ValidatorDefinition(
         validator_id=f"validator_{validator_type}",
         scope=SCOPE,
@@ -76,7 +82,8 @@ def test_required_field_passes_and_is_deterministic() -> None:
 
     assert first == second
     assert first.status is ValidationStatus.PASSED
-    assert first.evidence["references"][0]["id"] == "field_invoice"
+    references = cast(Sequence[Mapping[str, object]], first.evidence["references"])
+    assert references[0]["id"] == "field_invoice"
 
 
 def test_required_field_fails_when_missing() -> None:
@@ -108,7 +115,8 @@ def test_regex_failure_cites_field_evidence() -> None:
     )
 
     assert result.status is ValidationStatus.FAILED
-    assert result.evidence["references"][0]["field_key"] == "invoice_number"
+    references = cast(Sequence[Mapping[str, object]], result.evidence["references"])
+    assert references[0]["field_key"] == "invoice_number"
 
 
 def test_date_validator_supports_bounds_and_related_fields() -> None:
@@ -183,7 +191,8 @@ def test_integrity_validator_fails_missing_normalized_trace_artifact() -> None:
     )
 
     assert result.status is ValidationStatus.FAILED
-    assert "normalized_artifact_present" in result.evidence["failed_checks"]
+    failed_checks = cast(Sequence[str], result.evidence["failed_checks"])
+    assert "normalized_artifact_present" in failed_checks
 
 
 def test_missing_optional_evidence_is_skipped_with_explicit_reason() -> None:

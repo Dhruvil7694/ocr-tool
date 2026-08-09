@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from decimal import Decimal
 
@@ -9,6 +10,7 @@ from docscope_api.application.experiments import (
     DatasetVersionRef,
     EvaluationRunCreateCommand,
     EvaluationRunView,
+    ExperimentComparisonCommand,
     ExperimentConflictError,
     ExperimentCreateCommand,
     ExperimentReferenceBundle,
@@ -122,9 +124,7 @@ def test_compare_succeeded_runs_returns_metric_deltas_without_declaring_winner()
     )
     store.runs[baseline.evaluation_run_id] = baseline
     store.runs[candidate.evaluation_run_id] = candidate
-    store.metrics[baseline.evaluation_run_id] = (
-        _metric("metric_baseline", Decimal("95.000000")),
-    )
+    store.metrics[baseline.evaluation_run_id] = (_metric("metric_baseline", Decimal("95.000000")),)
     store.metrics[candidate.evaluation_run_id] = (
         _metric("metric_candidate", Decimal("97.500000")),
     )
@@ -212,7 +212,7 @@ class FakeExperimentStore:
         project_id: ProjectId,
         *,
         baseline_pipeline_version_id: str,
-        candidate_pipeline_version_ids: tuple[str, ...],
+        candidate_pipeline_version_ids: Sequence[str],
         dataset_version_id: str,
         ground_truth_set_id: str,
     ) -> ExperimentReferenceBundle:
@@ -244,7 +244,7 @@ class FakeExperimentStore:
         )
 
     def metric_definitions_by_ids(
-        self, project_id: ProjectId, metric_definition_ids: tuple[str, ...]
+        self, project_id: ProjectId, metric_definition_ids: Sequence[str]
     ) -> tuple[MetricDefinitionRef, ...]:
         if any(metric_id != "metric_pass_rate_v1" for metric_id in metric_definition_ids):
             raise ExperimentValidationError("metric definitions are not available to project")
@@ -288,7 +288,7 @@ class FakeExperimentStore:
         self,
         command: EvaluationRunCreateCommand,
         experiment: ExperimentView,
-        metric_definitions: tuple[MetricDefinitionRef, ...],
+        metric_definitions: Sequence[MetricDefinitionRef],
         *,
         now: datetime,
     ) -> EvaluationRunView:
@@ -341,9 +341,9 @@ class FakeExperimentStore:
     ) -> tuple[tuple[FieldComparisonView, ...], tuple[TableComparisonView, ...]]:
         return self.field_comparisons, self.table_comparisons
 
-    def comparison_command(self, baseline_id: str, candidate_id: str):
-        from docscope_api.application.experiments import ExperimentComparisonCommand
-
+    def comparison_command(
+        self, baseline_id: str, candidate_id: str
+    ) -> ExperimentComparisonCommand:
         return ExperimentComparisonCommand(
             project_id=PROJECT_ID,
             baseline_evaluation_run_id=baseline_id,

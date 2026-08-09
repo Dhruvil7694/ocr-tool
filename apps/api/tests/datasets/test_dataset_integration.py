@@ -414,8 +414,6 @@ def _page(page_id: str, project_id: str, document_id: str, page_number: int) -> 
 def _count(connection: Connection, table: sa.Table) -> int:
     return int(
         connection.execute(
-            sa.select(sa.func.count())
-            .select_from(table)
-            .where(table.c.organization_id == ORG_ID)
+            sa.select(sa.func.count()).select_from(table).where(table.c.organization_id == ORG_ID)
         ).scalar_one()
     )

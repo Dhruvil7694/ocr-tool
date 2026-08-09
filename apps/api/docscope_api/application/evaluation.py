@@ -879,9 +879,7 @@ def _string_list_config(config: Mapping[str, object], key: str) -> tuple[str, ..
     return tuple(value)
 
 
-def _decimal_config(
-    config: Mapping[str, object], key: str, *, default: Decimal
-) -> Decimal:
+def _decimal_config(config: Mapping[str, object], key: str, *, default: Decimal) -> Decimal:
     value = config.get(key)
     if value is None:
         return default

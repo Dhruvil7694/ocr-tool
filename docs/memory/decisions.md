@@ -138,3 +138,17 @@ Consequences:
 - Future implementation sessions must read and follow `IMPLEMENTATION_PROTOCOL.md`.
 - Implementation and Git handoff remain separate unless explicitly combined by the user.
 - Phase prompts should specify active phase, phase document, unusual constraints, and the instruction to follow the protocol.
+
+## Release Remediation Is Not P14
+
+Decision: MVP release-readiness remediation uses R01-R05 work-package IDs under `docs/16-release-remediation/` rather than creating P14.
+
+Reason: P01-P13 define the completed MVP implementation baseline. The release audit found blockers that must be remediated before release, but those blockers should stay mapped to audit findings rather than becoming a new product roadmap phase.
+
+Consequences:
+
+- R01-R05 are release-remediation work packages, not product phases.
+- Every remediation change must map to one or more RR findings.
+- R01 Quality Gates completed first and moved R02 Access Control to `READY`.
+- R03-R05 remain `PLANNED`.
+- R02-R05 implementation has not begun.

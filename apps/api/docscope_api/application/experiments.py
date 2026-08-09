@@ -476,12 +476,10 @@ class ExperimentService:
             command.project_id,
             command.candidate_evaluation_run_id,
         )
-        field_comparisons, table_comparisons = (
-            self._store.evidence_comparisons_for_evaluation_runs(
-                command.project_id,
-                command.baseline_evaluation_run_id,
-                command.candidate_evaluation_run_id,
-            )
+        field_comparisons, table_comparisons = self._store.evidence_comparisons_for_evaluation_runs(
+            command.project_id,
+            command.baseline_evaluation_run_id,
+            command.candidate_evaluation_run_id,
         )
         issues = _run_compatibility_issues(baseline_run, candidate_run)
         metric_comparisons, metric_issues = _compare_metrics(baseline_metrics, candidate_metrics)
@@ -521,9 +519,9 @@ def evaluation_run_manifest_hash(
     metric_definitions: Sequence[MetricDefinitionRef],
 ) -> str:
     return hashlib.sha256(
-        _canonical_json(
-            evaluation_run_manifest(command, experiment, metric_definitions)
-        ).encode("utf-8")
+        _canonical_json(evaluation_run_manifest(command, experiment, metric_definitions)).encode(
+            "utf-8"
+        )
     ).hexdigest()
 
 

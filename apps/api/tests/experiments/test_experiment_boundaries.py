@@ -4,9 +4,7 @@ from pathlib import Path
 
 
 def test_experiment_application_layer_does_not_import_framework_or_infrastructure() -> None:
-    source = Path("apps/api/docscope_api/application/experiments.py").read_text(
-        encoding="utf-8"
-    )
+    source = Path("apps/api/docscope_api/application/experiments.py").read_text(encoding="utf-8")
 
     forbidden_imports = (
         "fastapi",

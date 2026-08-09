@@ -28,9 +28,9 @@ export default function ExperimentsClient({
   const router = useRouter();
   const [experiments, setExperiments] = useState<ExperimentView[]>([]);
   const [runs, setRuns] = useState<EvaluationRunView[]>([]);
-  const [selectedExperimentId, setSelectedExperimentId] = useState<string | null>(
-    initialExperimentId,
-  );
+  const [selectedExperimentId, setSelectedExperimentId] = useState<
+    string | null
+  >(initialExperimentId);
   const [baselineRunId, setBaselineRunId] = useState<string | null>(
     initialBaselineRunId,
   );
@@ -41,9 +41,9 @@ export default function ExperimentsClient({
   const [listState, setListState] = useState<"idle" | "loading" | "error">(
     "idle",
   );
-  const [compareState, setCompareState] = useState<"idle" | "loading" | "error">(
-    "idle",
-  );
+  const [compareState, setCompareState] = useState<
+    "idle" | "loading" | "error"
+  >("idle");
   const [error, setError] = useState<string | null>(null);
 
   const selectedExperiment = useMemo(
@@ -115,10 +115,12 @@ export default function ExperimentsClient({
         (current) => current ?? experimentPage.items[0]?.experiment_id ?? null,
       );
       setBaselineRunId(
-        (current) => current ?? evaluationPage.items[0]?.evaluation_run_id ?? null,
+        (current) =>
+          current ?? evaluationPage.items[0]?.evaluation_run_id ?? null,
       );
       setCandidateRunId(
-        (current) => current ?? evaluationPage.items[1]?.evaluation_run_id ?? null,
+        (current) =>
+          current ?? evaluationPage.items[1]?.evaluation_run_id ?? null,
       );
       setListState("idle");
     } catch (caught) {
@@ -175,7 +177,9 @@ export default function ExperimentsClient({
   }, [baselineRunId, candidateRunId, projectId]);
 
   function selectExperiment(experimentId: string) {
-    const experimentRuns = runs.filter((run) => run.experiment_id === experimentId);
+    const experimentRuns = runs.filter(
+      (run) => run.experiment_id === experimentId,
+    );
     setSelectedExperimentId(experimentId);
     setBaselineRunId(experimentRuns[0]?.evaluation_run_id ?? null);
     setCandidateRunId(experimentRuns[1]?.evaluation_run_id ?? null);
@@ -228,9 +232,15 @@ export default function ExperimentsClient({
 
           <div className="max-h-[350px] overflow-y-auto border-b border-[#d8ded7]">
             {listState === "error" ? (
-              <EmptyState title="Experiments unavailable" body={error ?? "Request failed."} />
+              <EmptyState
+                title="Experiments unavailable"
+                body={error ?? "Request failed."}
+              />
             ) : experiments.length === 0 && listState !== "loading" ? (
-              <EmptyState title="No experiments" body="P10 experiments appear here after creation." />
+              <EmptyState
+                title="No experiments"
+                body="P10 experiments appear here after creation."
+              />
             ) : (
               <div className="divide-y divide-[#e3e7e2]">
                 {experiments.map((experiment) => (
@@ -286,7 +296,10 @@ export default function ExperimentsClient({
 
         <section className="min-w-0 border border-[#d8ded7] bg-white">
           {!selectedExperiment ? (
-            <EmptyState title="Select an experiment" body="Comparison controls activate once runs exist." />
+            <EmptyState
+              title="Select an experiment"
+              body="Comparison controls activate once runs exist."
+            />
           ) : (
             <ComparisonWorkspace
               baselineRun={selectedBaselineRun}
@@ -339,8 +352,14 @@ function ComparisonWorkspace({
             ) : null}
           </div>
           <div className="grid min-w-[280px] grid-cols-2 gap-2 text-sm">
-            <Metric label="Dataset" value={shortId(experiment.dataset_version_id, 14)} />
-            <Metric label="Labels" value={shortId(experiment.ground_truth_set_id, 14)} />
+            <Metric
+              label="Dataset"
+              value={shortId(experiment.dataset_version_id, 14)}
+            />
+            <Metric
+              label="Labels"
+              value={shortId(experiment.ground_truth_set_id, 14)}
+            />
           </div>
         </div>
       </div>
@@ -351,11 +370,20 @@ function ComparisonWorkspace({
       </div>
 
       {baselineRun?.evaluation_run_id === candidateRun?.evaluation_run_id ? (
-        <EmptyState title="Choose two runs" body="Baseline and candidate must be different evaluation runs." />
+        <EmptyState
+          title="Choose two runs"
+          body="Baseline and candidate must be different evaluation runs."
+        />
       ) : compareState === "loading" ? (
-        <EmptyState title="Loading comparison" body="Checking run compatibility and aggregate metrics." />
+        <EmptyState
+          title="Loading comparison"
+          body="Checking run compatibility and aggregate metrics."
+        />
       ) : compareState === "error" ? (
-        <EmptyState title="Comparison unavailable" body={error ?? "Request failed."} />
+        <EmptyState
+          title="Comparison unavailable"
+          body={error ?? "Request failed."}
+        />
       ) : comparison ? (
         <div className="p-4">
           <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
@@ -374,7 +402,10 @@ function ComparisonWorkspace({
           {comparison.issues.length > 0 ? (
             <div className="mb-4 divide-y divide-[#e8d6cf] border border-[#e0b9aa] bg-[#fff8f5]">
               {comparison.issues.map((issue) => (
-                <div className="p-3 text-sm" key={`${issue.code}-${issue.message}`}>
+                <div
+                  className="p-3 text-sm"
+                  key={`${issue.code}-${issue.message}`}
+                >
                   <p className="font-semibold text-[#7a2e1d]">{issue.code}</p>
                   <p className="mt-1 text-[#673225]">{issue.message}</p>
                 </div>
@@ -384,7 +415,10 @@ function ComparisonWorkspace({
           <MetricTable comparison={comparison} />
         </div>
       ) : (
-        <EmptyState title="No comparison" body="Select baseline and candidate runs to compare." />
+        <EmptyState
+          title="No comparison"
+          body="Select baseline and candidate runs to compare."
+        />
       )}
     </div>
   );
@@ -438,7 +472,12 @@ function RunPanel({
 
 function MetricTable({ comparison }: { comparison: RunComparisonView }) {
   if (comparison.metric_comparisons.length === 0) {
-    return <EmptyState title="No metrics" body="Completed runs do not have comparable aggregate metrics yet." />;
+    return (
+      <EmptyState
+        title="No metrics"
+        body="Completed runs do not have comparable aggregate metrics yet."
+      />
+    );
   }
   return (
     <div className="overflow-x-auto border border-[#d8ded7]">
@@ -467,7 +506,9 @@ function MetricTable({ comparison }: { comparison: RunComparisonView }) {
         </thead>
         <tbody className="divide-y divide-[#e3e7e2]">
           {comparison.metric_comparisons.map((metric) => (
-            <tr key={`${metric.metric_definition_id ?? metric.name}-${metric.name}`}>
+            <tr
+              key={`${metric.metric_definition_id ?? metric.name}-${metric.name}`}
+            >
               <td className="px-3 py-3">
                 <p className="font-semibold text-[#17211d]">{metric.name}</p>
                 <p className="mt-1 font-mono text-xs text-[#60726a]">
@@ -535,7 +576,9 @@ function Metric({ label, value }: { label: string; value: string }) {
       <p className="text-xs font-semibold uppercase tracking-normal text-[#60726a]">
         {label}
       </p>
-      <p className="mt-1 truncate text-sm font-semibold text-[#17211d]">{value}</p>
+      <p className="mt-1 truncate text-sm font-semibold text-[#17211d]">
+        {value}
+      </p>
     </div>
   );
 }
@@ -577,10 +620,14 @@ async function requestJson<Result>(
     },
   });
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as
-      | ApiErrorEnvelope
-      | null;
-    throw new Error(body?.error?.message ?? body?.detail?.error?.message ?? response.statusText);
+    const body = (await response
+      .json()
+      .catch(() => null)) as ApiErrorEnvelope | null;
+    throw new Error(
+      body?.error?.message ??
+        body?.detail?.error?.message ??
+        response.statusText,
+    );
   }
   return (await response.json()) as Result;
 }
@@ -612,7 +659,9 @@ function formatSigned(value: string | number | null): string {
     return "n/a";
   }
   const numeric = Number(value);
-  const formatted = numeric.toLocaleString(undefined, { maximumFractionDigits: 6 });
+  const formatted = numeric.toLocaleString(undefined, {
+    maximumFractionDigits: 6,
+  });
   return numeric > 0 ? `+${formatted}` : formatted;
 }
 

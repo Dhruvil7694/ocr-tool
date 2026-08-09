@@ -4,7 +4,24 @@ Date: 2026-08-09
 
 Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, P08 Evaluation Foundation and Validator DSL, P09 Datasets and Ground Truth, P10 Experiments and Comparison, P11 Replay and Regression, P12 AI Failure Analysis, and P13 Production Hardening are complete.
 
-Current activity: P13 Production Hardening is complete. After final Git handoff, the next activity is a separate whole-system release-readiness review.
+Current activity: R01 Quality Gates remediation is complete. R02 Access Control is ready. No P14 exists.
+
+Release-readiness state:
+
+- MVP baseline SHA: `5e136d9b2f98b443553fc9927e29166ffea86fea`
+- MVP baseline tag: `docscope-mvp-v1`
+- Audit commit SHA: `c4a4953c0e94a496b9737ea2ad968b9ad539d957`
+- Audit tag: `docscope-mvp-v1-audit`
+- Audit recommendation: `NOT READY`
+- Release blockers: RR-001, RR-002, RR-003, RR-004
+
+Release-remediation state:
+
+- R01 Quality Gates: COMPLETE
+- R02 Access Control: READY
+- R03 Public Bootstrap Workflow: PLANNED
+- R04 Experiment / Replay Workflow Closure: PLANNED
+- R05 Release Verification: PLANNED
 
 Implementation state:
 
@@ -30,7 +47,7 @@ Implementation state:
 - P12 AI failure analysis completed with a bounded project-scoped evidence-pack builder, provider-neutral AI analysis port, deterministic prompt-version usage, prompt input/output artifact catalog rows, structured observed-vs-inferred analysis payloads, citation validation against known evidence refs, first-class insufficient-evidence behavior, idempotent AI analysis creation, and P12 API endpoints.
 - P13 production hardening completed with production settings validation, request correlation and safe error middleware, request body limits, optional in-process rate limiting, configured database pool/timeouts, signed artifact audit logging, retention-aware replay partiality, queue isolation/backpressure settings, hardened Docker runtime defaults, production runbooks, and full backend/frontend validation.
 
-Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
+Primary risk: beginning remediation outside the approved RXX package boundaries. Remediation must stay mapped to audited RR findings and must not create P14.
 
 Current blocker:
 
@@ -43,12 +60,12 @@ Active phase pointer:
 - Current phase status: COMPLETE.
 - Active phase document: `docs/14-execution/phases/P13_PRODUCTION_HARDENING.md`.
 
-Next phase pointer:
+Next remediation pointer:
 
-- Next phase ID: None.
-- Next phase name: None.
-- Next phase status: None.
-- Next phase document: None.
+- Next remediation ID: R02.
+- Next remediation name: Access Control.
+- Next remediation status: READY.
+- Next remediation document: `docs/16-release-remediation/work-packages/R02_ACCESS_CONTROL.md`.
 
 P13 completion evidence:
 

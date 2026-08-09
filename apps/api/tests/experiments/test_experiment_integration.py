@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from docscope_api.application.experiments import (
     EvaluationRunCreateCommand,
+    ExperimentComparisonCommand,
     ExperimentConflictError,
     ExperimentCreateCommand,
     ExperimentService,
@@ -468,9 +469,7 @@ def _run_command(
     )
 
 
-def service_command(baseline_run_id: str, candidate_run_id: str):
-    from docscope_api.application.experiments import ExperimentComparisonCommand
-
+def service_command(baseline_run_id: str, candidate_run_id: str) -> ExperimentComparisonCommand:
     return ExperimentComparisonCommand(
         project_id=ProjectId(PROJECT_ID),
         baseline_evaluation_run_id=baseline_run_id,

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from decimal import Decimal
+from typing import cast
 
 import pytest
 import sqlalchemy as sa
@@ -168,9 +170,10 @@ def test_missing_retained_artifact_is_partial_and_not_substituted() -> None:
                     issue.code == "missing_raw_trace_artifact_ref" for issue in eligibility.issues
                 )
                 assert replay.item_results[0].status == "skipped"
-                assert replay.replay_evaluation_run.metric_config["completeness"]["status"] == (
-                    "partially_replayable"
+                completeness = cast(
+                    Mapping[str, object], replay.replay_evaluation_run.metric_config["completeness"]
                 )
+                assert completeness["status"] == "partially_replayable"
             finally:
                 transaction.rollback()
     finally:
@@ -210,9 +213,10 @@ def test_expired_retained_artifact_is_partial_and_not_replayed() -> None:
                     issue.code == "artifact_retention_expired" for issue in eligibility.issues
                 )
                 assert replay.item_results[0].status == "skipped"
-                assert replay.replay_evaluation_run.metric_config["completeness"]["status"] == (
-                    "partially_replayable"
+                completeness = cast(
+                    Mapping[str, object], replay.replay_evaluation_run.metric_config["completeness"]
                 )
+                assert completeness["status"] == "partially_replayable"
                 raw_ref = next(
                     ref
                     for ref in replay.completeness.artifact_refs

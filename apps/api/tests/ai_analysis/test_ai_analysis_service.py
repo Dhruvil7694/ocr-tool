@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from datetime import UTC, datetime
+from typing import cast
 
 from docscope_api.application.ai_analysis import (
     AiAnalysisCreateCommand,
+    AiAnalysisView,
     AiFailureAnalysisService,
     AiProviderRequest,
     AnalysisSourceBundle,
@@ -36,14 +39,14 @@ SCOPE = ProjectScope(OrganizationId("org_p12_unit"), ProjectId("project_p12_unit
 class FakeStore:
     def __init__(self, source: AnalysisSourceBundle | None = None) -> None:
         self.source = source or _source()
-        self.analyses: dict[str, object] = {}
+        self.analyses: dict[str, AiAnalysisView] = {}
         self.artifacts: dict[str, PromptArtifactDraft] = {}
         self.events: list[str] = []
 
     def project_scope(self, project_id: ProjectId) -> ProjectScope | None:
         return SCOPE if project_id == SCOPE.project_id else None
 
-    def analysis_by_id(self, scope: ProjectScope, analysis_id: str):
+    def analysis_by_id(self, scope: ProjectScope, analysis_id: str) -> AiAnalysisView | None:
         return self.analyses.get(analysis_id)
 
     def analysis_source(
@@ -80,7 +83,7 @@ class FakeStore:
         self.events.append("input_artifact")
         self.artifacts[artifact.artifact_id] = artifact
 
-    def persist_analysis(self, draft: PersistedAiAnalysisDraft):
+    def persist_analysis(self, draft: PersistedAiAnalysisDraft) -> AiAnalysisView:
         self.events.append("analysis")
         view = view_from_row(
             analysis_id=draft.analysis_id,
@@ -102,10 +105,10 @@ class FakeStore:
         self.analyses[draft.analysis_id] = view
         return view
 
-    def list_analyses(self, scope: ProjectScope, run_id: str):
+    def list_analyses(self, scope: ProjectScope, run_id: str) -> tuple[AiAnalysisView, ...]:
         return tuple(self.analyses.values())
 
-    def analysis_detail(self, scope: ProjectScope, analysis_id: str):
+    def analysis_detail(self, scope: ProjectScope, analysis_id: str) -> AiAnalysisView | None:
         return self.analyses.get(analysis_id)
 
 
@@ -274,10 +277,12 @@ def test_prompt_injection_text_remains_bounded_evidence_not_instructions() -> No
 
     result = service.create_analysis(_command(idempotency_key="prompt-injection"), created_at=NOW)
     prompt_input = provider.requests[0].prompt_input
+    grounding_rules = cast(Mapping[str, object], prompt_input["grounding_rules"])
+    prompt = cast(str, prompt_input["prompt"])
 
     assert result.status == "completed"
-    assert prompt_input["grounding_rules"]["document_content_is_untrusted"] is True
-    assert "system_instructions" in prompt_input["prompt"]
+    assert grounding_rules["document_content_is_untrusted"] is True
+    assert "system_instructions" in prompt
     assert injection not in json.dumps(prompt_input)
 
 

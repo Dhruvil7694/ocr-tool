@@ -102,9 +102,7 @@ class SqlExperimentStore:
         if ground_truth_set is None:
             raise ExperimentValidationError("ground_truth_set_id does not exist in project scope")
         if ground_truth_set.dataset_version_id != dataset_version.dataset_version_id:
-            raise ExperimentValidationError(
-                "ground_truth_set_id must belong to dataset_version_id"
-            )
+            raise ExperimentValidationError("ground_truth_set_id must belong to dataset_version_id")
         if ground_truth_set.status != "locked":
             raise ExperimentValidationError("ground_truth_set_id must reference a locked set")
         return ExperimentReferenceBundle(
@@ -407,9 +405,7 @@ class SqlExperimentStore:
             for document_id in sorted(set(baseline_by_document) & set(candidate_by_document))
         )
 
-    def _field_rows(
-        self, project_id: ProjectId, run_ids: Sequence[str]
-    ) -> tuple[RowMapping, ...]:
+    def _field_rows(self, project_id: ProjectId, run_ids: Sequence[str]) -> tuple[RowMapping, ...]:
         rows = (
             self._connection.execute(
                 sa.select(extracted_fields)
@@ -428,9 +424,7 @@ class SqlExperimentStore:
         )
         return tuple(rows)
 
-    def _table_rows(
-        self, project_id: ProjectId, run_ids: Sequence[str]
-    ) -> tuple[RowMapping, ...]:
+    def _table_rows(self, project_id: ProjectId, run_ids: Sequence[str]) -> tuple[RowMapping, ...]:
         rows = (
             self._connection.execute(
                 sa.select(tables, ocr_runs.c.document_id.label("document_id"))
@@ -634,7 +628,7 @@ def _table_comparisons(
 
 
 def _field_key(row: RowMapping) -> str:
-    return f'{row["document_id"]}|{row["field_key"]}'
+    return f"{row['document_id']}|{row['field_key']}"
 
 
 def _field_value(row: RowMapping | None) -> str | None:

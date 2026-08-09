@@ -198,9 +198,7 @@ class SqlDatasetStore:
         )
         return _dataset_version(row) if row is not None else None
 
-    def list_dataset_documents(
-        self, dataset_version_id: str
-    ) -> tuple[DatasetDocumentView, ...]:
+    def list_dataset_documents(self, dataset_version_id: str) -> tuple[DatasetDocumentView, ...]:
         rows = (
             self._connection.execute(
                 sa.select(
@@ -277,9 +275,7 @@ class SqlDatasetStore:
             raise DatasetNotFoundError("created ground-truth set was not found")
         return created
 
-    def list_ground_truth_sets(
-        self, dataset_version_id: str
-    ) -> tuple[GroundTruthSetView, ...]:
+    def list_ground_truth_sets(self, dataset_version_id: str) -> tuple[GroundTruthSetView, ...]:
         rows = (
             self._connection.execute(
                 sa.select(ground_truth_sets)

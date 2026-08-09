@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import UTC, datetime
+from typing import cast
 
 import pytest
 import sqlalchemy as sa
@@ -77,7 +79,10 @@ def test_validation_execution_persists_results_metrics_and_is_rerunnable() -> No
                     result.result_id for result in first.results
                 ]
                 assert {result.status for result in first.results} == {"passed", "failed"}
-                assert all(result.evidence["validator"]["version"] == 1 for result in first.results)
+                assert all(
+                    cast(Mapping[str, object], result.evidence["validator"])["version"] == 1
+                    for result in first.results
+                )
                 assert {metric.name for metric in first.metrics} == {
                     "validator_pass_rate",
                     "critical_failure_rate",
@@ -371,8 +376,6 @@ def _validator(
 def _count(connection: Connection, table: sa.Table) -> int:
     return int(
         connection.execute(
-            sa.select(sa.func.count())
-            .select_from(table)
-            .where(table.c.organization_id == ORG_ID)
+            sa.select(sa.func.count()).select_from(table).where(table.c.organization_id == ORG_ID)
         ).scalar_one()
     )
