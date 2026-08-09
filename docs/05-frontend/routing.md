@@ -15,7 +15,7 @@
 - `/datasets/[datasetId]`: dataset detail and ground-truth coverage.
 - `/dataset-versions/[datasetVersionId]`: frozen dataset version detail.
 - `/datasets/[datasetId]/annotations`: annotation workspace.
-- `/projects/[projectId]/experiments`: experiment list.
+- `/projects/[projectId]/experiments`: experiment list, evaluation-run selection, and baseline/candidate comparison.
 - `/experiments/[experimentId]`: experiment detail.
 - `/projects/[projectId]/evaluations`: evaluation list.
 - `/evaluations/[evaluationRunId]`: evaluation detail.
@@ -28,7 +28,7 @@
 
 ## Navigation State
 
-Project id, document id, run id, selected stage id, selected artifact id, selected page, selected field, and comparison run ids should be URL-addressable when practical so debugging links are shareable. P07 supports `runId`, `stageId`, and `artifactId` query state on `/projects/[projectId]/traces`.
+Project id, document id, run id, selected stage id, selected artifact id, selected page, selected field, and comparison run ids should be URL-addressable when practical so debugging links are shareable. P07 supports `runId`, `stageId`, and `artifactId` query state on `/projects/[projectId]/traces`. P10 supports `experimentId`, `baselineRunId`, and `candidateRunId` query state on `/projects/[projectId]/experiments`.
 
 ## Access Control
 

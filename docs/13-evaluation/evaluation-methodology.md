@@ -63,6 +63,15 @@ An evaluation passes a release gate only when required metrics meet thresholds a
 
 Experiments group evaluation runs around a hypothesis, baseline pipeline version, candidate pipeline versions, dataset version, and ground-truth set. Multiple experiments can compare the same pipeline versions across different datasets, but leaderboard entries must always identify the exact experiment and evaluation run.
 
+P10 implementation rules:
+
+- Experiment creation stores exact baseline pipeline version ID, candidate pipeline version IDs, frozen dataset version ID, locked ground-truth set ID, and creator.
+- Evaluation-run shell creation stores exact pipeline version IDs, metric definition version IDs, metric config, dataset version ID, ground-truth set ID, and a deterministic manifest hash.
+- `run_key` is scoped by project and experiment to provide idempotent shell creation; manifest drift for the same key is a conflict.
+- Comparison requires succeeded evaluation runs with matching dataset version, ground-truth set, metric-definition versions, and metric config.
+- Comparison returns explicit issues, aggregate metric deltas, and field/table evidence diffs when evaluation items link to OCR runs.
+- P10 does not classify regressions, enforce pass/fail gates, rank leaderboard entries, or rerun providers.
+
 ## Replay
 
 Evaluation replay recomputes metrics from retained artifacts and locked versions. If an artifact has expired, replay is partial and must be reported as partial rather than silently recomputed from replacement data.

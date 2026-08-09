@@ -5,7 +5,7 @@
 - Phase ID: P10.
 - Phase name: Experiments and Comparison.
 - Milestone: M5 Evaluation and Benchmarking.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P07, P08, P09.
 - Risk level: High.
@@ -29,6 +29,8 @@ DocScope must compare multiple experiments and pipeline versions before replay a
 - Field/table/run comparison APIs.
 - Comparison UI for selected pipeline versions.
 - Tests for experiment constraints.
+
+P10 implemented run-level aggregate metric comparison plus deterministic field/table diff inputs when evaluation items link evaluation runs to OCR runs. P10 does not implement release gates, replay, leaderboard ranking, or AI-assisted failure analysis.
 
 ## Out of Scope
 
@@ -60,6 +62,14 @@ DocScope must compare multiple experiments and pipeline versions before replay a
 - Comparison query APIs.
 - Comparison UI route/panels.
 - Tests for version, dataset, and ground-truth compatibility.
+
+Delivered implementation:
+
+- Application-layer experiment service with Clean Architecture ports.
+- SQL experiment store using the existing P03 `experiments`, `evaluation_runs`, `metric_definitions`, and `metrics` tables.
+- FastAPI endpoints for experiment creation/listing/detail, experiment run shell creation/listing, evaluation run listing/detail, and run comparison.
+- Frontend `/projects/[projectId]/experiments` route with experiment/runs rail, baseline/candidate selection, compatibility issue display, metric delta table, and trace explorer links.
+- Focused unit, API, architecture-boundary, and PostgreSQL integration tests.
 
 ## Files and Areas Expected to Change
 
@@ -101,6 +111,17 @@ Contracts: experiments, evaluation_runs, evaluation_items, pipeline_versions, da
 ## Validation Commands
 
 Use established backend and frontend validation commands.
+
+P10 completion validation executed on 2026-08-09:
+
+- `python -m ruff check apps/api/docscope_api/application/experiments.py apps/api/docscope_api/infrastructure/database/experiments.py apps/api/docscope_api/api/experiments.py apps/api/tests/experiments`: passed.
+- `python -m pytest apps/api/tests/experiments -q`: 13 passed, 0 skipped, 1 existing Starlette `python_multipart` deprecation warning.
+- `python -m ruff check apps/api`: passed.
+- `python -m mypy apps/api/docscope_api apps/api/docscope_domain`: passed.
+- `python -m pytest apps/api/tests -q`: 148 passed, 0 skipped, 1 existing Starlette `python_multipart` deprecation warning.
+- `npm.cmd run lint` in `apps/web`: passed.
+- `npm.cmd run typecheck` in `apps/web`: passed.
+- `npm.cmd run build` in `apps/web`: passed after rerunning with elevated filesystem permission because sandboxed Next.js trace-file creation failed with Windows `EPERM`.
 
 ## Acceptance Criteria
 
@@ -149,6 +170,8 @@ Use [../COMPLETION_REPORT_TEMPLATE.md](../COMPLETION_REPORT_TEMPLATE.md). Includ
 ## Exit Criteria
 
 P10 can move to `COMPLETE` when experiments and comparison workflows can prepare reproducible evaluation inputs.
+
+Exit criteria status: met.
 
 ## Next Phase Handoff
 

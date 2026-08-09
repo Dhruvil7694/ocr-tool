@@ -123,15 +123,23 @@ Ground-truth set creation requires a frozen dataset version and schema version i
 - `GET /api/v1/projects/{projectId}/experiments`: list experiments.
 - `POST /api/v1/projects/{projectId}/experiments`: create experiment.
 - `GET /api/v1/experiments/{experimentId}`: experiment detail.
+- `GET /api/v1/experiments/{experimentId}/runs?project_id={projectId}`: list evaluation runs for an experiment.
+- `POST /api/v1/experiments/{experimentId}/runs?project_id={projectId}`: create an idempotent queued evaluation-run shell for selected experiment pipeline versions.
+- `POST /api/v1/projects/{projectId}/experiment-comparisons`: compare two evaluation runs by exact dataset version, ground-truth set, metric-definition versions, metric config, aggregate metrics, and field/table evidence diffs when evaluation items link to OCR runs.
+
+P10 experiment creation requires an immutable baseline pipeline version, one or more immutable candidate pipeline versions, a frozen dataset version, and a locked ground-truth set in the same project. Candidate pipeline IDs cannot duplicate the baseline or each other. Draft or cross-project ground-truth sets and pipeline versions return `422 VALIDATION_FAILED`.
+
+P10 evaluation-run creation is a shell only. It stores exact pipeline version IDs, metric definition version IDs, metric configuration, dataset version ID, ground-truth set ID, and a deterministic manifest hash. The request uses `run_key` for idempotency; repeating the same `project_id`, `experiment_id`, `run_key`, and manifest returns the same queued run, while manifest drift returns `409 CONFLICT`.
+
+P10 comparison responses never declare a universal winner or enforce a gate. They return `compatibility_status`, explicit compatibility issues, metric deltas, field comparisons, and table comparisons. Runs are comparable only when both have succeeded and share dataset version, ground-truth set, metric-definition versions, and metric configuration. Missing aggregate metrics return `not_comparable` with `no_metrics`.
 
 ### Evaluation
 
-- `POST /api/v1/projects/{projectId}/evaluations`: create evaluation run.
 - `GET /api/v1/projects/{projectId}/evaluations`: list evaluations.
 - `GET /api/v1/evaluations/{evaluationRunId}`: evaluation detail.
-- `GET /api/v1/evaluations/{evaluationRunId}/items`: document-level results.
-- `GET /api/v1/evaluations/{evaluationRunId}/metrics`: metrics.
-- `GET /api/v1/projects/{projectId}/leaderboard`: benchmark leaderboard.
+- `GET /api/v1/evaluations/{evaluationRunId}/items`: document-level results. Planned for P11.
+- `GET /api/v1/evaluations/{evaluationRunId}/metrics`: metrics. Metrics are persisted by P08/P10 storage paths; this dedicated endpoint remains planned.
+- `GET /api/v1/projects/{projectId}/leaderboard`: benchmark leaderboard. Planned for P11.
 
 ### Comments and Reports
 

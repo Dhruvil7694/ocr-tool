@@ -2,9 +2,9 @@
 
 Date: 2026-08-09
 
-Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, P08 Evaluation Foundation and Validator DSL, and P09 Datasets and Ground Truth are complete. P10 Experiments and Comparison is ready.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, P08 Evaluation Foundation and Validator DSL, P09 Datasets and Ground Truth, and P10 Experiments and Comparison are complete. P11 Replay and Regression is ready.
 
-Current activity: implement only `P10 Experiments and Comparison` after the P09 Git handoff is complete.
+Current activity: P10 implementation is complete. P11 Replay and Regression is ready, but do not implement P11 until explicitly instructed.
 
 Implementation state:
 
@@ -25,6 +25,7 @@ Implementation state:
 - P07 trace and artifact explorer completed with project-scoped read APIs, cursor-paginated trace list, run/stage/field/box/table/artifact/lineage views, authorized signed artifact access, partial replay handling, and a frontend trace explorer route.
 - P08 evaluation foundation completed with deterministic validator DSL, built-in validators for required field, regex, date, currency, subtotal, duplicate field, and document integrity, project-scoped validator/validation APIs, validation result persistence with evidence references, metric-definition seed/lookup, run-level validator pass rate and critical failure rate metrics, and a minimal Alembic constraint migration for `required_field`.
 - P09 datasets and ground truth completed with project-scoped dataset APIs, atomic frozen dataset-version creation, deterministic selection hashes, immutable dataset membership, draft and locked ground-truth set lifecycle, field-level ground-truth import/upsert validation, page/document scope validation, coverage computation, and PostgreSQL-backed persistence.
+- P10 experiments and comparison completed with Clean Architecture experiment service ports, SQL experiment/evaluation-run persistence using existing P03 tables, exact project-scoped version compatibility checks, deterministic idempotent evaluation-run shell manifests, run metric comparison with explicit compatibility issues, field/table evidence diffs through evaluation items, P10 FastAPI endpoints, and frontend `/projects/[projectId]/experiments` comparison route.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
@@ -32,19 +33,27 @@ Current blocker:
 
 - No active blocker.
 
-Completed phase pending handoff:
+Active phase pointer:
 
-- Current phase ID: P09.
-- Current phase name: Datasets and Ground Truth.
-- Current phase status: COMPLETE.
-- Active phase document: `docs/14-execution/phases/P09_DATASETS_AND_GROUND_TRUTH.md`.
+- Current phase ID: P11.
+- Current phase name: Replay and Regression.
+- Current phase status: READY.
+- Active phase document: `docs/14-execution/phases/P11_REPLAY_AND_REGRESSION.md`.
 
 Next phase pointer:
 
-- Next phase ID: P10.
-- Next phase name: Experiments and Comparison.
-- Next phase status: READY.
-- Next phase document: `docs/14-execution/phases/P10_EXPERIMENTS_AND_COMPARISON.md`.
+- Next phase ID: P12.
+- Next phase name: AI Failure Analysis.
+- Next phase status: PLANNED.
+- Next phase document: `docs/14-execution/phases/P12_AI_FAILURE_ANALYSIS.md`.
+
+P10 completion evidence:
+
+- Focused P10 experiment tests passed: 13 passed, 0 skipped, 1 existing Starlette `python_multipart` deprecation warning.
+- Full backend tests passed: 148 passed, 0 skipped, 1 existing Starlette `python_multipart` deprecation warning.
+- Ruff lint passed across `apps/api`.
+- Full backend mypy passed across `docscope_api` and `docscope_domain`.
+- Frontend lint, typecheck, and Next production build passed. The build required elevated filesystem permission after sandboxed `.next/trace` creation failed with Windows `EPERM`.
 
 P09 completion evidence:
 
