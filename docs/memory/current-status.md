@@ -2,9 +2,9 @@
 
 Date: 2026-08-09
 
-Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, and P08 Evaluation Foundation and Validator DSL are complete. P09 Datasets and Ground Truth is ready.
+Status: P01 Foundation, P02 Core Domain, P03 Database and Migrations, P04 Artifact Storage, P05 Jobs and Outbox, P06 Canonical Trace Ingestion, P07 Trace and Artifact Explorer, P08 Evaluation Foundation and Validator DSL, and P09 Datasets and Ground Truth are complete. P10 Experiments and Comparison is ready.
 
-Current activity: prepare for `P09 Datasets and Ground Truth`. Do not implement P09 until explicitly requested.
+Current activity: implement only `P10 Experiments and Comparison` after the P09 Git handoff is complete.
 
 Implementation state:
 
@@ -24,6 +24,7 @@ Implementation state:
 - P06 canonical trace ingestion completed with a versioned project trace API, schema endpoint, contract validation, provider-independent normalization, idempotent replay detection, raw and normalized retained artifacts, table-cell artifacts, artifact lineage, OCR/VLM run projections, fields, boxes, tables, and `trace.ingested` outbox events.
 - P07 trace and artifact explorer completed with project-scoped read APIs, cursor-paginated trace list, run/stage/field/box/table/artifact/lineage views, authorized signed artifact access, partial replay handling, and a frontend trace explorer route.
 - P08 evaluation foundation completed with deterministic validator DSL, built-in validators for required field, regex, date, currency, subtotal, duplicate field, and document integrity, project-scoped validator/validation APIs, validation result persistence with evidence references, metric-definition seed/lookup, run-level validator pass rate and critical failure rate metrics, and a minimal Alembic constraint migration for `required_field`.
+- P09 datasets and ground truth completed with project-scoped dataset APIs, atomic frozen dataset-version creation, deterministic selection hashes, immutable dataset membership, draft and locked ground-truth set lifecycle, field-level ground-truth import/upsert validation, page/document scope validation, coverage computation, and PostgreSQL-backed persistence.
 
 Primary risk: moving into implementation without preserving the trace-first sequence. Internal OCR/VLM execution and customer plugin execution must remain later than canonical ingestion, lineage, deterministic validation, and reproducible evaluation.
 
@@ -31,12 +32,26 @@ Current blocker:
 
 - No active blocker.
 
-Active phase pointer:
+Completed phase pending handoff:
 
 - Current phase ID: P09.
 - Current phase name: Datasets and Ground Truth.
-- Current phase status: READY.
+- Current phase status: COMPLETE.
 - Active phase document: `docs/14-execution/phases/P09_DATASETS_AND_GROUND_TRUTH.md`.
+
+Next phase pointer:
+
+- Next phase ID: P10.
+- Next phase name: Experiments and Comparison.
+- Next phase status: READY.
+- Next phase document: `docs/14-execution/phases/P10_EXPERIMENTS_AND_COMPARISON.md`.
+
+P09 completion evidence:
+
+- Full backend tests passed: 135 passed, 0 skipped, 1 existing Starlette deprecation warning.
+- Focused P09 dataset tests passed: 14 passed, 0 skipped, 1 existing Starlette deprecation warning.
+- Ruff lint passed across the repository.
+- Full backend mypy passed across `docscope_api` and `docscope_domain`.
 
 P08 completion evidence:
 

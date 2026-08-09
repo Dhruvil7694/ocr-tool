@@ -83,7 +83,7 @@ P08 implementation record:
 - Scope: project-scoped metric definition, run-level metric row.
 - Failed and error statuses both count as critical failures for critical-severity validators.
 
-Dataset-level and experiment-level aggregation semantics remain P09-P11 work.
+Dataset coverage is available after P09. Experiment-level aggregation, replay gates, leaderboard ranking, and regression thresholds remain P10-P11 work.
 
 ## Operational Metrics
 

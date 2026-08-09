@@ -4,14 +4,14 @@
 
 - Project name: DocScope.
 - Architecture version: ADR-0001 through ADR-0003 accepted; trace-first MVP with captured-artifact replay.
-- Documentation version: 0.0.13 P08 completion baseline.
+- Documentation version: 0.0.14 P09 completion baseline.
 - Current milestone: M5 Evaluation and Benchmarking.
-- Current phase ID: P09.
-- Current phase name: Datasets and Ground Truth.
+- Current phase ID: P10.
+- Current phase name: Experiments and Comparison.
 - Current phase status: READY.
-- Active branch: feature/p09-datasets-and-ground-truth; P09 is ready and must remain unimplemented until explicitly started.
+- Active branch: feature/p10-experiments-and-comparison; P10 is ready and must remain unimplemented until explicitly started.
 - Last updated timestamp policy: update this file with the local date whenever phase status, blocker state, dependency state, or completion evidence changes.
-- Overall implementation progress: 63.39 percent implementation complete; P01 through P08 contribute 71 of 112 planned implementation points.
+- Overall implementation progress: 70.54 percent implementation complete; P01 through P09 contribute 79 of 112 planned implementation points.
 - Current blocker summary: No active blocker.
 - Pre-implementation inspection: workspace root contained only `docs`; no application implementation existed outside documentation; P01 was the only `READY` phase before implementation.
 - P01 completion evidence: backend, frontend, migration, worker, Docker Compose, Docker image build, health, and readiness validation passed on 2026-08-06. See [reports/P01_COMPLETION_REPORT.md](reports/P01_COMPLETION_REPORT.md).
@@ -22,6 +22,7 @@
 - P06 completion evidence: versioned canonical trace API, validation and normalization service, idempotent trace ingestion, raw/normalized trace artifacts, table-cell artifacts, relational run/field/box/table projections, lineage, transactional outbox event emission, and backend validation passed on 2026-08-08. See [reports/P06_COMPLETION_REPORT.md](reports/P06_COMPLETION_REPORT.md).
 - P07 completion evidence: project-scoped read APIs, cursor-paginated trace list, run/stage/field/box/table/artifact/lineage views, authorized signed artifact access, partial replay handling, frontend trace explorer route, and backend/frontend validation passed on 2026-08-08. See [reports/P07_COMPLETION_REPORT.md](reports/P07_COMPLETION_REPORT.md).
 - P08 completion evidence: deterministic validator DSL, seven built-in validators, project-scoped validation APIs, validation result persistence, metric-definition seed/lookup, run-level metric persistence, and backend validation passed on 2026-08-09. See [reports/P08_COMPLETION_REPORT.md](reports/P08_COMPLETION_REPORT.md).
+- P09 completion evidence: logical datasets, atomic frozen dataset versions, deterministic membership hashes, draft and locked ground-truth sets, record import/upsert validation, coverage computation, P09 API endpoints, and backend validation passed on 2026-08-09. See [reports/P09_COMPLETION_REPORT.md](reports/P09_COMPLETION_REPORT.md).
 - Milestone numbering note: M1 is Documentation and Product Foundation from [../09-project-management/milestones.md](../09-project-management/milestones.md). Implementation execution begins at M2 intentionally.
 
 ## Product Principles
@@ -113,8 +114,8 @@ The requested `P08_EVALUATION_ENGINE` phase would conflict with existing archite
 | P06 | Canonical Trace Ingestion | M4 | COMPLETE | P02, P03, P04, P05 | Canonical trace API, idempotency, normalization | Critical | XL | [P06_CANONICAL_TRACE_INGESTION.md](phases/P06_CANONICAL_TRACE_INGESTION.md) |
 | P07 | Trace and Artifact Explorer | M4 | COMPLETE | P06 | Viewer surfaces for runs, fields, boxes, tables, lineage | High | L | [P07_TRACE_AND_ARTIFACT_EXPLORER.md](phases/P07_TRACE_AND_ARTIFACT_EXPLORER.md) |
 | P08 | Evaluation Foundation and Validator DSL | M5 | COMPLETE | P06 | Deterministic validators, metric definitions, validation results | High | L | [P08_EVALUATION_ENGINE.md](phases/P08_EVALUATION_ENGINE.md) |
-| P09 | Datasets and Ground Truth | M5 | READY | P03, P08 | Dataset versions, ground-truth sets, annotation contracts | High | L | [P09_DATASETS_AND_GROUND_TRUTH.md](phases/P09_DATASETS_AND_GROUND_TRUTH.md) |
-| P10 | Experiments and Comparison | M5 | PLANNED | P07, P08, P09 | Experiments and pipeline comparison workflow | High | L | [P10_EXPERIMENTS_AND_COMPARISON.md](phases/P10_EXPERIMENTS_AND_COMPARISON.md) |
+| P09 | Datasets and Ground Truth | M5 | COMPLETE | P03, P08 | Dataset versions, ground-truth sets, annotation contracts | High | L | [P09_DATASETS_AND_GROUND_TRUTH.md](phases/P09_DATASETS_AND_GROUND_TRUTH.md) |
+| P10 | Experiments and Comparison | M5 | READY | P07, P08, P09 | Experiments and pipeline comparison workflow | High | L | [P10_EXPERIMENTS_AND_COMPARISON.md](phases/P10_EXPERIMENTS_AND_COMPARISON.md) |
 | P11 | Replay and Regression | M5 | PLANNED | P10 | Evaluation replay, regression gates, leaderboard basis | Critical | XL | [P11_REPLAY_AND_REGRESSION.md](phases/P11_REPLAY_AND_REGRESSION.md) |
 | P12 | AI Failure Analysis | M6 | PLANNED | P07, P11 | Evidence-cited AI analysis with insufficient-evidence behavior | High | L | [P12_AI_FAILURE_ANALYSIS.md](phases/P12_AI_FAILURE_ANALYSIS.md) |
 | P13 | Production Hardening | M6 | PLANNED | P11, P12 | Security, observability, deployment, retention hardening | Critical | XL | [P13_PRODUCTION_HARDENING.md](phases/P13_PRODUCTION_HARDENING.md) |
@@ -158,9 +159,9 @@ Total planned implementation weight: 112 points. A phase contributes weight only
 
 ## Current Execution Pointer
 
-- Exact current phase: P09 Datasets and Ground Truth.
-- Exact next action: implement only P09 Datasets and Ground Truth after reading the P09 phase document and required execution protocol docs.
-- Exact phase document Codex must read: [phases/P09_DATASETS_AND_GROUND_TRUTH.md](phases/P09_DATASETS_AND_GROUND_TRUTH.md).
+- Exact current phase: P10 Experiments and Comparison.
+- Exact next action: implement only P10 Experiments and Comparison after reading the P10 phase document and required execution protocol docs.
+- Exact phase document Codex must read: [phases/P10_EXPERIMENTS_AND_COMPARISON.md](phases/P10_EXPERIMENTS_AND_COMPARISON.md).
 - Files that must be updated when work completes:
   - [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md)
   - [../memory/current-status.md](../memory/current-status.md)

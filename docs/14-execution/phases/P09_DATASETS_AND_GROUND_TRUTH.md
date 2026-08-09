@@ -5,7 +5,7 @@
 - Phase ID: P09.
 - Phase name: Datasets and Ground Truth.
 - Milestone: M5 Evaluation and Benchmarking.
-- Status: READY.
+- Status: COMPLETE.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P03, P08.
 - Risk level: High.
@@ -108,6 +108,21 @@ Contracts: datasets, dataset_versions, dataset_version_documents, ground_truth_s
 ## Validation Commands
 
 Use backend and frontend commands established in P01 where relevant.
+
+P09 executed backend validation only because no frontend files changed:
+
+- `python -m ruff check .`
+- `python -m mypy apps/api/docscope_api apps/api/docscope_domain`
+- `python -m pytest -q`
+- `python -m pytest apps/api/tests/datasets -q`
+
+## Implementation Notes
+
+- Dataset versions are created and frozen atomically through `POST /api/v1/datasets/{datasetId}/versions`; P09 does not introduce mutable draft dataset-version membership.
+- Dataset-version retry behavior is resource-key idempotent by `dataset_id`, `version_key`, `selection_hash`, and sorted document membership.
+- Ground-truth sets are mutable only while `draft`; `locked` sets reject record mutation.
+- Ground-truth records use the P03 field-level record contract: one record per `ground_truth_set_id`, `document_id`, and `field_key`.
+- Table-level ground truth remains representable as JSON-valued field records until a later phase adds table-specific scoring.
 
 ## Acceptance Criteria
 

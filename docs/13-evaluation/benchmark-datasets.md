@@ -51,6 +51,23 @@ Each dataset version records:
 
 A benchmark dataset version must be frozen before it can produce publishable evaluation results. After freezing, membership changes require a new dataset version. Ground-truth corrections require a new ground-truth set, not mutation of locked labels.
 
+P09 implementation note: dataset versions are created and frozen in one atomic operation. There is no mutable draft dataset-version state in the P09 schema or API. Repeating the same `dataset_id`, `version_key`, document membership, and selection rule returns the existing frozen version; changing membership under the same `version_key` is rejected.
+
+## Implemented API Contract
+
+P09 exposes:
+
+- `GET /api/v1/projects/{projectId}/datasets`
+- `POST /api/v1/projects/{projectId}/datasets`
+- `GET /api/v1/datasets/{datasetId}/versions`
+- `POST /api/v1/datasets/{datasetId}/versions`
+- `GET /api/v1/dataset-versions/{datasetVersionId}`
+- `GET /api/v1/dataset-versions/{datasetVersionId}/documents`
+
+Dataset creation requires `name`, `purpose`, optional `description`, and `created_by_user_id`.
+
+Dataset-version creation requires `version_key`, explicit `document_ids`, optional `selection_rule`, and `created_by_user_id`. The stored selection rule includes sorted document ids for auditability, and the `selection_hash` is calculated over sorted document ids plus the canonical selection rule.
+
 ## Coverage Requirements
 
 A dataset should report coverage by:

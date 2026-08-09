@@ -4,12 +4,13 @@ Implement the next approved implementation phase defined by the master implement
 
 Active phase:
 
-- Phase ID: P09.
-- Phase name: Datasets and Ground Truth.
-- Phase document: `docs/14-execution/phases/P09_DATASETS_AND_GROUND_TRUTH.md`.
+- Phase ID: P10.
+- Phase name: Experiments and Comparison.
+- Phase status: READY.
+- Phase document: `docs/14-execution/phases/P10_EXPERIMENTS_AND_COMPARISON.md`.
 
 Required first action:
 
-Read the P09 phase document and required execution protocol docs, then implement only dataset, dataset-version, ground-truth-set, ground-truth-record, annotation/import contract, and coverage capabilities.
+Read the P10 phase document and required execution protocol docs, then implement only experiment, evaluation-run shell, comparison query, and comparison UI capabilities.
 
-Do not implement P10 or any later phase during P09.
+Do not implement P11 or any later phase during P10.

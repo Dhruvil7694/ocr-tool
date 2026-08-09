@@ -3,9 +3,11 @@ from collections.abc import Callable
 from fastapi import FastAPI, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 
+from docscope_api.api.datasets import build_dataset_router
 from docscope_api.api.evaluation import build_evaluation_router
 from docscope_api.api.explorer import build_explorer_router
 from docscope_api.api.traces import build_trace_router
+from docscope_api.application.datasets import DatasetService
 from docscope_api.application.evaluation import ValidationExecutionService
 from docscope_api.application.explorer import TraceExplorerService
 from docscope_api.application.traces import TraceIngestionService
@@ -20,6 +22,7 @@ def create_app(
     trace_service_factory: Callable[[], TraceIngestionService] | None = None,
     explorer_service_factory: Callable[[], TraceExplorerService] | None = None,
     evaluation_service_factory: Callable[[], ValidationExecutionService] | None = None,
+    dataset_service_factory: Callable[[], DatasetService] | None = None,
 ) -> FastAPI:
     resolved_settings = settings or get_settings()
     configure_logging(resolved_settings.log_level)
@@ -62,6 +65,9 @@ def create_app(
     )
     app.include_router(
         build_evaluation_router(resolved_settings, service_factory=evaluation_service_factory)
+    )
+    app.include_router(
+        build_dataset_router(resolved_settings, service_factory=dataset_service_factory)
     )
 
     return app

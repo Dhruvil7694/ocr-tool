@@ -5,7 +5,7 @@
 - Phase ID: P10.
 - Phase name: Experiments and Comparison.
 - Milestone: M5 Evaluation and Benchmarking.
-- Status: PLANNED.
+- Status: READY.
 - Owner: Principal Engineer / Codex implementation agent.
 - Dependencies: P07, P08, P09.
 - Risk level: High.

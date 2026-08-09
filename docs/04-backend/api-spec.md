@@ -114,6 +114,10 @@ P08 supports deterministic built-ins only: `required_field`, `regex`, `date`, `c
 - `PUT /api/v1/ground-truth-sets/{groundTruthSetId}/records`: upsert labels while draft.
 - `POST /api/v1/ground-truth-sets/{groundTruthSetId}/lock`: lock labels.
 
+P09 implements these endpoints with project-scoped SQL persistence. Dataset-version creation is atomic: the request creates an already-frozen version from explicit `document_ids`; there is no draft membership API. Repeating the same `dataset_id`, `version_key`, sorted document membership, and canonical selection rule returns the existing dataset version. Reusing the same `version_key` with different membership returns `409 CONFLICT`.
+
+Ground-truth set creation requires a frozen dataset version and schema version in the same project. Record imports are allowed only while the set is `draft`; locked sets return `409 IMMUTABLE_RESOURCE` on mutation attempts. Record imports reject documents outside the dataset version, page references outside the labeled document, invalid value types, invalid bounding boxes, and duplicate `document_id` plus `field_key` pairs in one payload.
+
 ### Experiments
 
 - `GET /api/v1/projects/{projectId}/experiments`: list experiments.
@@ -151,6 +155,8 @@ P08 supports deterministic built-ins only: `required_field`, `regex`, `date`, `c
 ## Idempotency
 
 Trace ingestion, uploads, dataset-version creation, evaluation creation, report generation, and AI analysis creation must accept an `Idempotency-Key` header. Repeated requests with the same key and body return the same resource. Repeated requests with the same key and different body return `409 IDEMPOTENCY_CONFLICT`.
+
+P09 dataset-version creation accepts `Idempotency-Key` and currently enforces idempotency through the resource contract: `dataset_id`, `version_key`, `selection_hash`, and sorted document membership. A later shared API idempotency ledger must generalize this behavior across all mutating endpoints.
 
 ## Immutability Rules
 
